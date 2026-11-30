@@ -17,7 +17,7 @@
   <TemplateURL>https://raw.githubusercontent.com/steffenr/skoda-mate/main/unraid/skoda-mate.xml</TemplateURL>
   <ReadMe>https://raw.githubusercontent.com/steffenr/skoda-mate/main/README.md</ReadMe>
   <Icon>https://raw.githubusercontent.com/steffenr/skoda-mate/main/skoda_mate/static/icon.svg</Icon>
-  <ExtraSearchTerms>skoda skoda-mate myskoda enyaq elroq octavia kodiaq superb vw ev electric car trips charging mqtt home assistant</ExtraSearchTerms>
+  <ExtraSearchTerms>skoda skoda-mate myskoda enyaq elroq octavia kodiaq superb vw ev electric phev plug-in hybrid diesel fuel car trips charging mqtt home assistant</ExtraSearchTerms>
   <Requires>Internet access to reach the MySkoda Public API, and a Skoda account with an API key created in the MySkoda app.</Requires>
   <License>AGPL-3.0-only</License>
   <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges:true</ExtraParams>
@@ -29,9 +29,10 @@
   <Screenshot>https://raw.githubusercontent.com/steffenr/skoda-mate/main/docs/screenshots/overview.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/steffenr/skoda-mate/main/docs/screenshots/trips.jpg</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/steffenr/skoda-mate/main/docs/screenshots/control.jpg</Screenshot>
-  <Description>Self-hosted dashboard for your Skoda: trips, charging sessions, costs, battery and remote control
+  <Description>Self-hosted dashboard for your Skoda: trips, charging sessions, fuel use, costs, battery and remote control
 (charging, climate, charging profiles), based on the official MySkoda Public API and a local SQLite database.
-Optionally publishes about 40 entities to Home Assistant via MQTT discovery. No cloud account beyond the API key
+Works with electric, plug-in hybrid and combustion cars, and optionally publishes the entities each car supports to
+Home Assistant via MQTT discovery. No cloud account beyond the API key
 you create in the MySkoda app; the key, the S-PIN and the database stay in this path.
 
 First start: open the WebUI and finish the setup form (dashboard login, API key, VINs). Nothing is configured

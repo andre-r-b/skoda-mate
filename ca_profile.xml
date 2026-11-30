@@ -4,8 +4,10 @@
        Twitter, Facebook, Photo, Video) is optional and only worth adding when it is a real destination. -->
   <Profile>
     Skoda Mate is a self-hosted dashboard for Skoda cars, built on the official MySkoda Public API: trip and charge
-    history, costs, battery state, statistics, and remote control for charging and climate. It runs as one container
-    with a local SQLite database, optionally publishes about 40 entities to Home Assistant over MQTT discovery, and
+    history, fuel use, costs, battery state, statistics, and remote control for charging and climate, for electric,
+    plug-in hybrid and combustion cars. It runs as one container
+    with a local SQLite database, optionally publishes the entities each car supports to Home Assistant over MQTT
+    discovery, and
     needs no cloud account beyond the API key you create in the MySkoda app.
 
     This repository holds the source and the Unraid template (`unraid/skoda-mate.xml`), which pulls

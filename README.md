@@ -25,17 +25,22 @@ no shared code.
 
 | Page | Content |
 |---|---|
-| **Overview** | Car render, battery, range, charging state, doors/windows/lock, climate, position, last trip and charge, 48 h chart |
-| **Trips** | Derived trips, day/month views, search, map, notes, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe) |
+| **Overview** | Car render, battery or fuel level, electric and total range, charging state, doors/windows/lock, climate, position, last trip and charge, 48 h chart |
+| **Trips** | Derived trips, day/month views, search, map, notes, electric and fuel use, refuel flag, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe) |
 | **Charges** | Sessions with energy, AC/DC, Home/Public, charging curve, cost, CSV export |
-| **Prices** | Your kWh prices (home, public AC, public DC) and home position; costs recalculate everywhere |
+| **Prices** | Your kWh prices (home, public AC, public DC), a fuel price per litre or kilogram, and home position; costs recalculate everywhere |
 | **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](docs/INSIGHTS.md#projected-range)) |
+| **Fuel** | Fuel use per trip and month, average consumption, fuel cost, AdBlue range for diesels |
 | **Control** | Charging on/off, charge limit and mode, charging profiles, climate, auxiliary heater, ventilation |
-| **Statistics** | Monthly distance, energy, cost and consumption; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](docs/INSIGHTS.md)); a **Parked** tab with the battery lost while parked ([how it is computed](docs/ACTIVITY.md#parked-loss)) |
+| **Statistics** | Monthly distance, electric or fuel consumption, cost split into electricity and fuel; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](docs/INSIGHTS.md)); a **Parked** tab with the battery lost while parked ([how it is computed](docs/ACTIVITY.md#parked-loss)) |
 | **Map** | Places the car stood and charged |
 | **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](docs/ACTIVITY.md#the-timeline)) |
 | **Places** | Named places with radius, colour and per-place prices; visits, days, parked time and cost per place ([how places work](docs/PLACES.md)) |
-| **Settings · System** | Units, language, capacity, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](docs/ACTIVITY.md#data-quality)) |
+| **Settings · System** | Units, language, battery capacity, tank size and fuel unit, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](docs/ACTIVITY.md#data-quality)) |
+
+Mate recognises the drivetrain from what the API reports (electric, plug-in hybrid, hybrid, petrol, diesel, CNG, LPG)
+and shows only what applies: a diesel has no Charges or Battery page, an electric car no Fuel page, a plug-in hybrid
+both. Full support for hybrids, CNG and LPG is still a follow-up.
 
 Also: Home Assistant via MQTT Discovery, [signed webhooks](docs/WEBHOOKS.md), a JSON API, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
 
@@ -187,7 +192,10 @@ The API returns **one live reading per request** and a short command list. It ha
   (the status line shows when the next check happens). Details are on the **System** page.
 - **Not offered, because the API cannot:** lock/unlock, honk/flash, wake-up, outside temperature, maintenance and
   warning lights, battery health (an estimate is shown instead), push updates, sending a destination to the car.
-- **Battery capacity** is not reported; enter it in Settings to get energy, consumption and costs.
+- **Battery capacity** is not reported; enter it in Settings to get energy, consumption and costs. A plug-in hybrid
+  needs its own capacity: the global default is meant for electric cars and is not used for it.
+- **Tank size and fuel price** are not reported either; a fuel car needs both in Settings and Prices to turn the fuel
+  level into consumption and cost. Without a fuel price, fuel cost and the total show as unknown, never as 0.
 - **Costs** come from your prices; they are estimates unless you enter a charge's real total.
 - **The API key expires.** Mate shows the date and warns two weeks ahead.
 
@@ -243,9 +251,10 @@ place names to the URL you enter, which may be in your own network.
 ## Home Assistant
 
 Set it up under **Settings → MQTT**: broker address, port, user, password (encrypted), **Test connection**, live status,
-no restart. Mate then creates a device per car through MQTT discovery with about 35 entities: battery, range, charging,
-odometer, doors and windows, position, Mate's last trip and last charge, current place, parked loss, projected range and
-data-quality count. For other tools it can publish one topic per value, and it publishes events to `…/events`. Control buttons and a charge-limit slider are
+no restart. Mate then creates a device per car through MQTT discovery with the entities that car supports: battery,
+electric range and charging for electric cars and plug-in hybrids, fuel level and fuel range for fuel cars, and for all
+cars total range, odometer, doors and windows, position, Mate's last trip (with fuel use and cost) and last charge,
+current place, parked loss, projected range and data-quality count. For other tools it can publish one topic per value, and it publishes events to `…/events`. Control buttons and a charge-limit slider are
 opt-in (**Allow commands from Home Assistant**); starting the auxiliary heater is not available over MQTT. There is no
 lock entity, because the API cannot lock.
 
