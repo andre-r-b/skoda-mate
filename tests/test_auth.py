@@ -39,7 +39,10 @@ def test_token_roundtrip_tamper_and_password_change():
     t = a.make_token(now=1000)
     assert a.valid_token(t, now=1001)
     assert not a.valid_token(t, now=1000 + 15 * 86400)  # expired
-    assert not a.valid_token(t[:-2] + "00", now=1001)  # bad signature
+    # Flip the last hex digit: a fixed suffix like "00" equals the real one in 1 of 256 runs (random secret).
+    tampered = t[:-1] + ("1" if t[-1] == "0" else "0")
+    assert tampered != t
+    assert not a.valid_token(tampered, now=1001)  # bad signature
     assert not a.valid_token("junk") and not a.valid_token(None)
     a.set_credentials(conn, "me@x.io", "another-pw-1")
     assert not a.valid_token(t, now=1001)  # password change signs everyone out
