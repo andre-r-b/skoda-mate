@@ -1,7 +1,6 @@
 """Settings: tariff, poll intervals, units, language, theme and the battery capacity per car."""
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import asdict
 
@@ -26,6 +25,7 @@ class SettingsBody(BaseModel):
     language: str | None = None
     theme: str | None = None
     battery_kwh_default: float | None = None
+    ems_pauses: bool | None = None  # an energy manager pauses charging: its "charging system error" is shown as a pause
 
 
 @router.get("/api/settings")
@@ -39,6 +39,7 @@ def get_settings(ctx: ContextDep):
             "units": get_setting(conn, "units", "km"), "language": language.code, "locale": language.locale,
             "languages": [asdict(x) for x in languages.LANGUAGES],
             "theme": get_setting(conn, "theme", "auto"),
+            "ems_pauses": get_setting(conn, "ems_pauses", "0") == "1",
             "battery_kwh_default": get_setting(conn, "battery_kwh"),
             "vehicles": [{"id": v["id"], "name": v["name"], "vin": v["vin"], "battery_kwh": v["battery_kwh"],
                           "drivetrain": v["drivetrain"], "fuel_type": v["fuel_type"], "tank_capacity": v["tank_capacity"],
@@ -54,7 +55,7 @@ def put_settings(body: SettingsBody, ctx: ContextDep):
             new = costs.clean_tariff(body.tariff)
         except (ValueError, TypeError) as e:
             raise messages.UserError(400, e) from e
-        set_setting(conn, "tariff", json.dumps({**ctx.tariff(), **new}))
+        costs.save_tariff(conn, {**ctx.tariff(), **new})
         # Legacy clients still send the home coordinates with the tariff; keep the home place in step. An omitted,
         # cleared or non-finite coordinate is not a home: it leaves the place alone (SQLite stores NaN as NULL).
         lat, lon = new.get("home_lat"), new.get("home_lon")
@@ -72,6 +73,8 @@ def put_settings(body: SettingsBody, ctx: ContextDep):
             if choice not in allowed:
                 raise messages.UserError(400, messages.SETTING_CHOICE(key=key, choices=", ".join(allowed)))
             set_setting(conn, key, choice)
+    if body.ems_pauses is not None:
+        set_setting(conn, "ems_pauses", "1" if body.ems_pauses else "0")
     if body.battery_kwh_default is not None:
         if not 10 <= body.battery_kwh_default <= 200:
             raise messages.UserError(400, messages.BATTERY_RANGE)

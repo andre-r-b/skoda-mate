@@ -4,8 +4,10 @@ import { h, mount } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
 import { asyncButton, banner, button, card, chip, empty, field, loading, table, toast } from '../lib/ui.js';
 import * as f from '../lib/format.js';
-import { t, tx, tEnum, N_ } from '../i18n.js';
+import { t, tx, N_ } from '../i18n.js';
 import { estimateNote, liveSoc } from '../lib/livesoc.js';
+import { evccModeControl } from '../lib/evcc.js';
+import { chargeStateChips, chargeStateNote, unpluggedPerEvcc } from '../lib/chargestate.js';
 
 const CHARGE_STATE = {
   CHARGING: [N_('Charging##state'), 'good'], READY_FOR_CHARGING: [N_('Plugged in, not charging'), 'info'], CONNECT_CABLE: [N_('Cable not connected'), ''],
@@ -35,6 +37,20 @@ export default async function control(root, ctx) {
   const st = {};                 // form values, kept across redraws
   const drafts = new Map();      // profile id -> { key, d } (key = server version the draft was made from)
   const openProfiles = new Set();
+  // evcc's charge mode (optional module): its own card, kept across redraws, only while evcc is set up
+  const evccBox = h('div');
+  let evccCard = null, evccEl = null;
+  // -> true when the card appeared or went, so the page has to redraw; otherwise it was refreshed in place, which keeps
+  // a slider the user is moving
+  const loadEvcc = async () => {
+    if (evccEl && await evccEl.refresh()) return false;
+    const was = !!evccCard;
+    const el = await evccModeControl(ctx, { soc: true });
+    evccEl = el;
+    evccCard = el ? card(t('Wallbox (evcc)'), el, { ic: 'sun' }) : null;
+    if (evccCard) mount(evccBox, evccCard);
+    return !!evccCard !== was;
+  };
 
   async function loadInfo() {
     try { info = await ctx.api.get(`${base}/commands`); infoError = null; } catch (e) { infoError = e.message; }
@@ -115,7 +131,7 @@ export default async function control(root, ctx) {
 
   // ---- sections
   function chargingCard(o, s) {
-    const ch = o.sections.charging, cs = CHARGE_STATE[s.charge_state];
+    const ch = o.sections.charging;
     const limitNow = s.target_soc != null ? Math.round(s.target_soc) : null;
     if (st.limit == null) st.limit = limitNow ?? 80;
     const modes = ch?.settings?.available_modes || [];
@@ -145,16 +161,17 @@ export default async function control(root, ctx) {
 
     const live = liveSoc(s, o.vehicle?.capacity_kwh);
     const status = h('div', { class: 'stack' }, h('div', { class: 'row' },
-      cs ? chip(t(cs[0]), cs[1], s.charging ? 'bolt' : 'plug') : chip(t('Unknown'), '', 'plug'),
-      s.charge_state === 'CHARGING_ERROR' && s.charge_error_reason ? chip(tEnum(s.charge_error_reason), 'bad') : null,
+      ...chargeStateChips(s, evccEl?.loadpoint(), ctx.settings?.ems_pauses, CHARGE_STATE, o.tariff),
       s.charging && s.charge_power_kw != null ? chip(f.kw(s.charge_power_kw), 'good') : null,
       s.charging && s.remaining_min != null ? chip(t('{duration} remaining', { duration: f.duration(s.remaining_min) }), '') : null,
       s.soc != null ? chip(`${live ? '≈ ' : ''}${Math.round(live ? live.soc : s.soc)} %`, '', 'battery') : null,
       // with a single mode there is nothing to choose: just state it
       modes.length <= 1 && ch?.settings?.preferred_mode ? chip(`${t('Charge mode')}: ${t(MODE_LABEL[ch.settings.preferred_mode] || ch.settings.preferred_mode)}`, '', 'sliders') : null),
+      chargeStateNote(s, evccEl?.loadpoint(), ctx.settings?.ems_pauses, o.tariff),
       estimateNote(live, s));
     const startStop = toggle({ key: 'charging', on: s.charging, start: 'start_charging', stop: 'stop_charging', ic: ['play', 'stop'],
-      blocked: s.plug_connected === false ? t('Plug in the car to start charging.') : null });
+      // evcc may see the cable pulled before the car reports it
+      blocked: s.plug_connected === false || unpluggedPerEvcc(s, evccEl?.loadpoint(), o.tariff) ? t('Plug in the car to start charging.') : null });
     const parts = [can('start_charging', 'stop_charging') ? startStop : null, can('set_charge_limit') ? limit : null, can('set_charge_mode') && modes.length > 1 ? mode : null].filter(Boolean);
     return card(t('Charging'), h('div', { class: 'stack' }, status, ...parts.flatMap((p, i) => (i ? [h('hr', { class: 'b-sep' }), p] : [p]))), { ic: 'bolt' });
   }
@@ -387,14 +404,19 @@ export default async function control(root, ctx) {
       // Only what this car can do. Everything else (and why) is on the Capabilities page.
       h('div', { class: 'grid g2 b-cards' },
         hasBattery && can('start_charging', 'stop_charging', 'set_charge_limit', 'set_charge_mode') ? chargingCard(o, s) : null,
+        evccCard ? evccBox : null,
         can('start_climate', 'stop_climate') ? climateCard(o) : null,
         can('start_aux_heating', 'stop_aux_heating') ? auxCard(o) : null,
         can('start_ventilation', 'stop_ventilation') ? ventCard(o) : null),
       hasBattery && can('update_charging_profile') ? profilesCard(o) : null, logCard(o), missingNote(anySupported(o)));
   }
 
-  await loadInfo();
+  await Promise.all([loadInfo(), loadEvcc()]);
   render(true);
-  ctx.onTick(async () => { await loadInfo(); render(); });
+  ctx.onTick(async () => {
+    loadEvcc().then((shown) => { if (shown) render(); }).catch(() => {});  // not waited for: an offline evcc holds nothing up
+    await loadInfo();
+    render();
+  });
   return () => { dead = true; clearTimeout(pendingTimer); };
 }

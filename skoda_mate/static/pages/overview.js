@@ -6,9 +6,11 @@ import { carView } from '../lib/car.js';
 import { lineChart } from '../lib/charts.js';
 import { mapView } from '../lib/mapview.js';
 import * as f from '../lib/format.js';
-import { t, tx, tn, tEnum, N_ } from '../i18n.js';
+import { t, tx, tn, N_ } from '../i18n.js';
 import { estimateNote, liveSoc } from '../lib/livesoc.js';
 import { kwhOrFloor, medianLossStat } from '../lib/floor.js';
+import { evccModeControl } from '../lib/evcc.js';
+import { chargeStateChips, chargeStateNote, unpluggedPerEvcc } from '../lib/chargestate.js';
 
 // The cached profile decides, so a PHEV whose charging part is briefly disabled keeps its battery and plug cards.
 // Without a known profile the reported charging part decides, as before.
@@ -35,6 +37,18 @@ export default async function overview(root, ctx) {
   let fuelHistory = [];
   let parked = null;  // the last parked-loss answer; null (never answered, or failed) draws no card
   let parkedKey = '';
+  // evcc's charge mode (optional module): one element, kept across redraws and refreshed with them
+  const evccBox = h('div');
+  let evccOn = false, evccEl = null;
+  // -> true when the box appeared or went, so the page has to redraw; otherwise it was refreshed in place (sliders kept)
+  const loadEvcc = async () => {
+    if (evccEl && await evccEl.refresh()) return false;
+    const was = evccOn;
+    const el = await evccModeControl(ctx);
+    evccOn = !!el; evccEl = el;
+    if (el) mount(evccBox, el);
+    return evccOn !== was;
+  };
 
   const state = (o) => {
     const s = o.snapshot || {};
@@ -72,6 +86,7 @@ export default async function overview(root, ctx) {
     const hasFuel = !!o.profile?.has_fuel || !!fuel;
     const fuelUnit = f.fuelUnit(o.profile?.fuel_unit);
     const cs = CHARGE_STATE[s.charge_state];
+    const evccUnplugged = unpluggedPerEvcc(s, evccEl?.loadpoint(), o.tariff);
 
     // --- hero: car + battery
     // Charging is shown once: state line, then power / time left / done at. Nothing repeats the battery number or limit.
@@ -100,8 +115,8 @@ export default async function overview(root, ctx) {
         s.total_range_km != null && hasBattery ? h('div', { class: 'small' }, `${t('Total range')}: ${f.km(s.total_range_km)}`) : null,
         fuelNeeds(o)) : null,
       canCharge && cs && s.charging ? h('div', { class: 'status-line' }, icon('bolt', { size: 16 }), t(cs[0]), typeLabel ? [h('span', { class: 'sep' }, '·'), h('span', { class: 'meta' }, typeLabel)] : null)
-        : canCharge && cs ? h('div', { class: 'row' }, chip(t(cs[0]), cs[1], 'plug'), typeLabel ? chip(typeLabel, '') : null,
-          s.charge_state === 'CHARGING_ERROR' && s.charge_error_reason ? chip(tEnum(s.charge_error_reason), 'bad') : null) : null,
+        : canCharge && cs ? h('div', { class: 'row' }, ...chargeStateChips(s, evccEl?.loadpoint(), ctx.settings?.ems_pauses, CHARGE_STATE, o.tariff), typeLabel ? chip(typeLabel, '') : null) : null,
+      canCharge ? chargeStateNote(s, evccEl?.loadpoint(), ctx.settings?.ems_pauses, o.tariff) : null,
       figs.length ? h('div', { class: 'figs', style: { gridTemplateColumns: `repeat(${figs.length}, minmax(0, 1fr))` } },
         ...figs.map(([n, l, lead]) => h('div', { class: ['fig', lead ? 'lead' : ''] }, h('span', { class: 'n' }, n), h('span', { class: 'l' }, l)))) : null,
       !hasBattery && !fuel ? h('div', { class: 'muted' }, t('No battery or fuel data reported by this car.')) : null);
@@ -112,8 +127,10 @@ export default async function overview(root, ctx) {
       card(null, stat(t('Odometer'), s.mileage_km != null ? f.num(f.toDist(s.mileage_km)) : '–', { unit: f.distUnit(), ic: 'gauge', sub: o.sections.info?.license_plate })),
       card(null, stat(t('Climate'), cl ? (cl.running ? t(CLIMATE_STATE[cl.state] || 'Running') : t('Off')) : '–', {
         ic: 'thermo', sub: cl ? `${t('target {temp}', { temp: f.temp(cl.target?.value ?? s.climate_target) })}${cl.reach_at && cl.running ? ` · ${t('ready {time}', { time: f.time(cl.reach_at) })}` : ''}` : o.parts.airConditioning?.reason })),
-      canCharge ? card(null, stat(t('Plug'), s.plug_connected == null ? '–' : s.plug_connected ? t('Connected') : t('Not connected'), {
-        ic: 'plug', sub: s.plug_locked == null ? null : s.plug_locked ? t('cable locked') : t('cable unlocked') })) : null);
+      // evcc sees the cable pulled at home before the car reports it (lib/chargestate.js)
+      canCharge ? card(null, evccUnplugged ? stat(t('Plug'), t('Not connected'), { ic: 'plug', sub: t('According to evcc') })
+        : stat(t('Plug'), s.plug_connected == null ? '–' : s.plug_connected ? t('Connected') : t('Not connected'), {
+          ic: 'plug', sub: s.plug_locked == null ? null : s.plug_locked ? t('cable locked') : t('cable unlocked') })) : null);
 
     // --- position
     const place = pos?.state === 'IN_MOTION' ? t('Driving: the position is not reported while moving') : f.shortPlace(pos?.address);
@@ -176,7 +193,7 @@ export default async function overview(root, ctx) {
       if (r.ok) { toast(t('Sent. The car confirms on the next reading.'), 'good'); await ctx.refresh(); } else toast(tx(r), 'bad');
     };
     const quick = [];
-    const unplugged = s.plug_connected === false;
+    const unplugged = s.plug_connected === false || evccUnplugged;  // evcc may know before the car reports it
     const aux = ['HEATING_AUXILIARY', 'VENTILATION'].includes(cl?.state);
     const climateOn = !!cl?.running && !aux, ventOn = !!cl?.running && cl?.state === 'VENTILATION';
     // one toggle per function; Start is disabled (with the reason in its tooltip) when the car cannot do it right now
@@ -186,20 +203,27 @@ export default async function overview(root, ctx) {
       : asyncButton(t('Start climate {temp} °C', { temp: f.num(cl?.target?.value ?? 21, 1) }), call('start_climate', { temperature: cl?.target?.value ?? 21, without_external_power: unplugged }), { ic: 'thermo' }));
     if (feat.ventilation?.available) quick.push(ventOn ? asyncButton(t('Stop ventilation'), call('stop_ventilation'), { ic: 'x', kind: 'danger' }) : asyncButton(t('Start ventilation'), call('start_ventilation'), { ic: 'fan' }));
     const unpluggedHint = unplugged && feat.charge_control?.available ? h('div', { class: 'small muted' }, icon('info', { size: 14 }), ' ', t('Plug in the car to start charging.')) : null;
-    const controls = card(t('Quick controls'), h('div', { class: 'stack' }, h('div', { class: 'row' }, ...quick), unpluggedHint,
+    const controls = card(t('Quick controls'), h('div', { class: 'stack' }, quick.length ? h('div', { class: 'row' }, ...quick) : null, unpluggedHint,
+      evccOn ? evccBox : null,
       h('div', { class: 'tiny muted' }, t('Škoda confirms commands with a short delay. More options under Control.'))), { ic: 'sliders' });
+    const hasControls = quick.length || evccOn;
 
-    mount(root, hero, stats, h('div', { class: 'grid split' }, chart, quick.length ? controls : posCard),
-      h('div', { class: 'grid g3' }, quick.length ? posCard : null, tripCard, chargeCard, parkedCard));
+    mount(root, hero, stats, h('div', { class: 'grid split' }, chart, hasControls ? controls : posCard),
+      h('div', { class: 'grid g3' }, hasControls ? posCard : null, tripCard, chargeCard, parkedCard));
   }
 
+  await loadEvcc();
   await draw();
   // The car reports about every 20 minutes, so most ticks bring nothing new. Then the history and the parked-loss answer
   // are not asked again; the page only redraws now and then (every 4th tick, every tick while charging) because ages
   // ("reported 5 min ago") and the live charge estimate move with the clock.
-  let quiet = 0;
+  let quiet = 0, left = false;
   ctx.onTick(async (changed) => {
+    // evcc's charge mode stays current on every tick, but is not waited for: an evcc that is offline must not hold the
+    // redraw up (its box refreshes itself; the page redraws only when the box appears or goes)
+    loadEvcc().then((shown) => { if (shown && !left) render(); }).catch(() => {});
     if (changed) { quiet = 0; await draw(); return; }
     if (++quiet >= 4 || ctx.overview?.snapshot?.charging) { quiet = 0; render(); }
   });
+  return () => { left = true; };  // a late evcc answer must not draw over the next page
 }
