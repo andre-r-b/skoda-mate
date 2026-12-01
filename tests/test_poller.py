@@ -149,6 +149,19 @@ def test_header_quota_is_authoritative():
     assert p.rt[VIN].budget.remaining() == 0  # 4 left, 4 reserved for commands
 
 
+def test_header_with_more_room_keeps_polling_past_the_ledger():
+    """Škoda's window reset mid-hour: it reports room although Mate sent 16 requests within 60 minutes."""
+    p, api, conn, clock, vid = setup()
+    for _ in range(10):
+        assert run(p.poll(VIN))["ok"]
+    api.remaining = 20  # Škoda's window starts over; the next response says 19 left
+    for _ in range(6):
+        assert run(p.poll(VIN))["ok"]
+    assert run(p.poll(VIN))["ok"] and len(api.calls) == 17  # the ledger alone would have refused this one
+    st = p.rt[VIN].budget.status()
+    assert st["used"] == 17 and st["header_remaining"] == 13 and st["quota_used"] == 7
+
+
 def test_command_success_is_logged_and_schedules_a_refresh():
     p, api, conn, clock, vid = setup()
     run(p.poll(VIN))

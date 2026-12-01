@@ -367,7 +367,7 @@ export default async function control(root, ctx) {
   function logCard(o) {
     const b = info?.budget || o.poller?.budget;
     const budget = b ? h('div', { class: 'stack' },
-      h('div', { class: 'row' }, chip(`${b.used}/${b.limit}`, b.remaining_for_commands <= 0 ? 'warn' : '', 'signal'), h('span', { class: 'small' }, t('requests used this hour')),
+      h('div', { class: 'row' }, chip(`${b.quota_used ?? b.used}/${b.limit}`, b.remaining_for_commands <= 0 ? 'warn' : '', 'signal'), h('span', { class: 'small' }, t('requests used this hour')),
         b.next_free_s ? chip(t('next free in {time}', { time: f.inSeconds(b.next_free_s) }), 'warn', 'clock') : null),
       h('div', { class: 'tiny muted' }, t('Every command costs 1 of the 20 requests per hour Škoda allows per car.'))) : null;
     let logBody;

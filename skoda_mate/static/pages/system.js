@@ -113,10 +113,12 @@ export default async function system(root, ctx) {
   function budgetCard(o) {
     const p = o.poller, b = p?.budget;
     if (!b) return card(t('Request budget'), empty(t('Not connected'), null, 'wifioff'), { ic: 'signal' });
+    // What Škoda counts (its own window, from the headers); `used` is only Mate's sliding-hour ledger.
+    const used = b.quota_used ?? b.used, full = b.limited || b.remaining <= 0;
     return card(t('Request budget'), h('div', { class: 'stack' },
-      h('div', { class: 'row' }, chip(`${b.used}/${b.limit}`, b.limited || b.remaining <= 0 ? 'warn' : 'good', 'signal'), h('span', { class: 'small' }, t('Requests used in the last hour')),
-        b.limited ? chip(t('Limit reached'), 'warn', 'alert') : chip(t('Within the limit'), 'good', 'check')),
-      h('div', { class: 'bar', role: 'img', 'aria-label': `${b.used} / ${b.limit}` }, h('i', { style: { width: `${Math.min(100, (b.used / b.limit) * 100)}%` } })),
+      h('div', { class: 'row' }, chip(`${used}/${b.limit}`, full ? 'warn' : 'good', 'signal'), h('span', { class: 'small' }, t('Requests used in the last hour')),
+        full ? chip(t('Limit reached'), 'warn', 'alert') : chip(t('Within the limit'), 'good', 'check')),
+      h('div', { class: 'bar', role: 'img', 'aria-label': `${used} / ${b.limit}` }, h('i', { style: { width: `${Math.min(100, (used / b.limit) * 100)}%` } })),
       kv([[t('Request limit'), `${b.limit} / h`], [t('Reserved for commands'), `${b.reserve} / h`], [t('Left for reading'), b.remaining], [t('Left for commands'), b.remaining_for_commands],
         [t('Škoda reports remaining'), b.header_remaining ?? '–'], [t('Next free slot in'), b.next_free_s ? f.inSeconds(b.next_free_s) : '–']]),
       h('div', { class: 'tiny muted' }, t('Škoda allows about 20 requests per hour per car. Every reading and every command costs one request.'))), { ic: 'signal' });

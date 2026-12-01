@@ -36,6 +36,35 @@ def test_headers_are_authoritative_and_override_the_ledger():
     assert b.remaining(command=True) == 10 - b.used()
 
 
+def test_header_with_more_room_than_the_ledger_wins():
+    """Live case: 15 of Mate's calls in the last hour, but Škoda's window had counted only 11 (9 left).
+    The ledger is a sliding hour; Škoda's quota resets on its own schedule, so its word counts both ways."""
+    c = Clock()
+    b = RequestBudget(per_hour=20, reserve=4, clock=c)
+    for _ in range(15):
+        c.t += 240
+        b.spend()
+    b.observe(limit=20, remaining=9, reset_at=c.t + 1500)
+    assert b.remaining(command=True) == 9 and b.remaining() == 5
+    st = b.status()
+    assert st["used"] == 15 and st["quota_used"] == 11  # Mate's own calls vs what Škoda counts
+    c.t += 30
+    b.spend()  # a call whose response has not arrived yet: the header does not know it
+    assert b.remaining(command=True) == 8 and b.status()["quota_used"] == 12
+    c.t += 1500  # Škoda's window is over: back to the cautious ledger until the next response
+    assert b.remaining(command=True) == 20 - b.used()
+
+
+def test_header_without_reset_expires_after_an_hour():
+    c = Clock()
+    b = RequestBudget(per_hour=20, reserve=4, clock=c)
+    b.spend()
+    b.observe(limit=20, remaining=2, reset_at=None)
+    assert b.remaining(command=True) == 2
+    c.t += 3601  # never trust a quota snapshot older than the window it describes
+    assert b.remaining(command=True) == 20 and b.status()["quota_used"] == 0
+
+
 def test_429_blocks_everything_until_retry_after():
     c = Clock()
     b = RequestBudget(clock=c)

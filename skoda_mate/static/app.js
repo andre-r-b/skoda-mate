@@ -199,9 +199,10 @@ function paintHeader() {
   }, { ic: 'refresh', size: 'sm', title: t('Reads the car once (uses 1 of your 20 requests per hour)') });
   const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
   // A link, not a bare number: it says what it counts and leads to the details.
+  const used = b ? b.quota_used ?? b.used : 0; // what Škoda counts, as on the System page
   const meter = b ? h('a', { class: ['chip', b.remaining <= 0 ? 'warn' : ''], href: '#/system',
-    title: t('Requests to Škoda used this hour: {used} of {max} for reading (the rest is kept for commands). Details on the System page.', { used: b.used, max: b.limit - b.reserve }),
-    'aria-label': t('{used}/{max} requests used this hour', { used: b.used, max: b.limit - b.reserve }) }, icon('signal', { size: 13 }), `${b.used}/${b.limit - b.reserve}`) : null;
+    title: t('Requests to Škoda used this hour: {used} of {max} for reading (the rest is kept for commands). Details on the System page.', { used, max: b.limit - b.reserve }),
+    'aria-label': t('{used}/{max} requests used this hour', { used, max: b.limit - b.reserve }) }, icon('signal', { size: 13 }), `${used}/${b.limit - b.reserve}`) : null;
   mount(els.topbar, title, pick, meter, refreshBtn,
     h('button', { class: 'btn ghost sm', type: 'button', title: dark ? t('Switch to light theme') : t('Switch to dark theme'),
       'aria-label': dark ? t('Switch to light theme') : t('Switch to dark theme'), onclick: toggleTheme }, icon(dark ? 'sun' : 'moon', { size: 18 })));
