@@ -151,7 +151,7 @@ export default async function trip(root, ctx) {
     toast(t('Price saved'), 'good');
     trip(root, ctx);
   }, { ic: 'refresh', size: 'sm' });
-  const priceCard = eIn || fIn ? card(t('Price for this trip'), h('div', { class: 'stack' },
+  const priceCard = eIn || fIn ? card(t('Price override for this trip'), h('div', { class: 'stack' },
     eIn ? field(t('Home price per kWh'), eIn, priceHint('electric', x.electric_price_from)) : null,
     fIn ? field(t('Fuel price per {unit}', { unit: fuelUnit }), fIn, priceHint('fuel', x.fuel_price_from)) : null,
     h('div', { class: 'row tight' }, savePrice, basis.electric === 'manual' || basis.fuel === 'manual' ? useDated : null)),

@@ -900,7 +900,7 @@
  "Previous week": "Setmana anterior",
  "Price": "Preu",
  "Price change deleted": "Canvi de preu eliminat",
- "Price for this trip": "Preu d'aquesta ruta",
+ "Price override for this trip": "Preu personalitzat per a aquesta ruta",
  "Price history": "Historial de preus",
  "Price must be between {lo} and {hi}.": "El preu ha d'estar entre {lo} i {hi}.",
  "Price per kWh": "Preu per kWh",

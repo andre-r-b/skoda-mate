@@ -49,7 +49,7 @@ These are the five ways this change can look right and be wrong.
 | `skoda_mate/routers/vehicles.py`, `routers/settings.py` | Write fuel price through `pricing.set_fuel_price()`; pass a `Book` to the presenters. |
 | `skoda_mate/stats.py`, `analytics.py`, `activity.py`, `places.py`, `exporter.py`, `ha_values.py`, `automation.py` | Resolve each event at its own timestamp. |
 | `skoda_mate/static/pages/prices.js` | Price-history card, dialogs, new copy. |
-| `skoda_mate/static/pages/trip.js` | "Price for this trip" card. |
+| `skoda_mate/static/pages/trip.js` | "Price override for this trip" card. |
 | `skoda_mate/static/pages/charge.js` | Price per kWh field and the `manual-price` explanation. |
 | `skoda_mate/messages.py` | Validation templates for the new endpoints. |
 | `tests/test_pricing.py` (new), `tests/test_prices_api.py` (new) | Unit and API coverage. |
@@ -674,7 +674,7 @@ Expected: FAIL with `405 Method Not Allowed` for `PUT /api/trips/{tid}/price`.
 
 Endpoint, next to `trip_note`, with `TripPriceBody(electric_price: float | None = None, fuel_price: float | None = None, clear: bool = False)`: 404 when the trip does not exist; ranges `0..1000` (electric) and `0..100` (fuel); on `clear` set both columns to `NULL`; otherwise update only the fields present in the body (use `body.model_fields_set` so an omitted field keeps its value). Return `{"ok": True}`.
 
-`trip.js`: after the cost stat, a card titled `t('Price for this trip')`, rendered only when `t.energy_kwh` or `t.fuel_l` is set. One field per present kind, value `t.electric_price` / `t.fuel_price`, and a hint:
+`trip.js`: after the cost stat, a card titled `t('Price override for this trip')`, rendered only when `t.energy_kwh` or `t.fuel_l` is set. One field per present kind, value `t.electric_price` / `t.fuel_price`, and a hint:
 
 - `price_basis.electric == "history"`: `t('Using the home price that applied from {date}.', { date: f.date(iso) })` — the date must come from the API; add `electric_price_from` / `fuel_price_from` to `trip_out` for this (the point's `valid_from`, `null` when the current value was used).
 - `"manual"`: `t('Using the price you entered.')`.

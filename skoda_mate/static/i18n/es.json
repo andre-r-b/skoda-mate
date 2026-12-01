@@ -900,7 +900,7 @@
  "Previous week": "Semana anterior",
  "Price": "Precio",
  "Price change deleted": "Cambio de precio eliminado",
- "Price for this trip": "Precio de este trayecto",
+ "Price override for this trip": "Precio personalizado para este trayecto",
  "Price history": "Historial de precios",
  "Price must be between {lo} and {hi}.": "El precio debe estar entre {lo} y {hi}.",
  "Price per kWh": "Precio por kWh",

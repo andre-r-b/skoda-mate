@@ -900,7 +900,7 @@
  "Previous week": "Forrige uge",
  "Price": "Pris",
  "Price change deleted": "Prisændring slettet",
- "Price for this trip": "Pris for denne tur",
+ "Price override for this trip": "Tilpasset pris for denne tur",
  "Price history": "Prishistorik",
  "Price must be between {lo} and {hi}.": "Prisen skal være mellem {lo} og {hi}.",
  "Price per kWh": "Pris pr. kWh",

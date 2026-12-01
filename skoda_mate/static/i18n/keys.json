@@ -1110,7 +1110,7 @@
   "Previous week": {"files":["pages/events.js"]},
   "Price": {"files":["pages/prices.js"]},
   "Price change deleted": {"files":["pages/prices.js"]},
-  "Price for this trip": {"files":["pages/trip.js"]},
+  "Price override for this trip": {"files":["pages/trip.js"]},
   "Price history": {"files":["pages/prices.js","pages/trip.js"]},
   "Price per kWh": {"files":["pages/charge.js","pages/places.js"]},
   "Price per minute": {"files":["pages/places.js"]},

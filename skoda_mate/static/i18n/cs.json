@@ -900,7 +900,7 @@
  "Previous week": "Předchozí týden",
  "Price": "Cena",
  "Price change deleted": "Změna ceny smazána",
- "Price for this trip": "Cena pro tuto jízdu",
+ "Price override for this trip": "Vlastní cena pro tuto jízdu",
  "Price history": "Historie cen",
  "Price must be between {lo} and {hi}.": "Cena musí být mezi {lo} a {hi}.",
  "Price per kWh": "Cena za kWh",

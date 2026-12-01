@@ -212,7 +212,7 @@ One page list (`PAGES`) is unchanged; the feature extends three existing pages, 
 
 ### 7.2 Trip detail (`static/pages/trip.js`)
 
-A **Price for this trip** card, shown only for a trip with electric or fuel energy:
+A **Price override for this trip** card, shown only for a trip with electric or fuel energy:
 
 - one field per kind the trip has, prefilled from `electric_price` / `fuel_price` and empty when no override exists;
 - the fallback spelled out: *"Using the home price of 3 Jun 2026: 0.31 €/kWh"* or *"Using today's price"*;

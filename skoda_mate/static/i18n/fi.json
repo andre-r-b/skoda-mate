@@ -900,7 +900,7 @@
  "Previous week": "Edellinen viikko",
  "Price": "Hinta",
  "Price change deleted": "Hinnanmuutos poistettu",
- "Price for this trip": "Tämän matkan hinta",
+ "Price override for this trip": "Tämän matkan oma hinta",
  "Price history": "Hintahistoria",
  "Price must be between {lo} and {hi}.": "Hinnan on oltava välillä {lo}–{hi}.",
  "Price per kWh": "Hinta per kWh",

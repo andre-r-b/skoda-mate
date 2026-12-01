@@ -900,7 +900,7 @@
  "Previous week": "Попередній тиждень",
  "Price": "Ціна",
  "Price change deleted": "Зміну ціни видалено",
- "Price for this trip": "Ціна за цю поїздку",
+ "Price override for this trip": "Власна ціна для цієї поїздки",
  "Price history": "Історія цін",
  "Price must be between {lo} and {hi}.": "Ціна має бути між {lo} і {hi}.",
  "Price per kWh": "Ціна за kWh",

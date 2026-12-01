@@ -900,7 +900,7 @@
  "Previous week": "Önceki hafta",
  "Price": "Fiyat",
  "Price change deleted": "Fiyat değişikliği silindi",
- "Price for this trip": "Bu yolculuğun fiyatı",
+ "Price override for this trip": "Bu yolculuk için özel fiyat",
  "Price history": "Fiyat geçmişi",
  "Price must be between {lo} and {hi}.": "Fiyat {lo} ile {hi} arasında olmalı.",
  "Price per kWh": "kWh başına fiyat",

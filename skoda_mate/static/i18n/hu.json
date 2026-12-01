@@ -900,7 +900,7 @@
  "Previous week": "Előző hét",
  "Price": "Ár",
  "Price change deleted": "Árváltozás törölve",
- "Price for this trip": "Az út ára",
+ "Price override for this trip": "Egyedi ár ehhez az úthoz",
  "Price history": "Ártörténet",
  "Price must be between {lo} and {hi}.": "Az árnak {lo} és {hi} között kell lennie.",
  "Price per kWh": "Ár kWh-ként",

@@ -900,7 +900,7 @@
  "Previous week": "Vorige week",
  "Price": "Prijs",
  "Price change deleted": "Prijswijziging verwijderd",
- "Price for this trip": "Prijs voor deze rit",
+ "Price override for this trip": "Afwijkende prijs voor deze rit",
  "Price history": "Prijsgeschiedenis",
  "Price must be between {lo} and {hi}.": "De prijs moet tussen {lo} en {hi} liggen.",
  "Price per kWh": "Prijs per kWh",
