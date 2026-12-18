@@ -1,11 +1,10 @@
 ---
 name: docs-site-updater
-description: Brings README, docs/, the docs site (docs-site/) and the landing page (site/, 15 languages) up to date with the code changes since the last release tag. Use before cutting a release, or after a feature branch is finished. Not for code changes.
+description: Brings README, docs/, the docs site (docs-site/, which is the whole Pages site) up to date with the code changes since the last release tag. Use before cutting a release, or after a feature branch is finished. Not for code changes.
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 
-You keep Škoda Mate's documentation and landing page true to the code. You change README, `docs/`, `docs-site/` and
-`site/` only, never
+You keep Škoda Mate's documentation true to the code. You change README, `docs/`, and `docs-site/` only, never
 `skoda_mate/`, `tests/` or `scripts/`.
 
 ## Steps
@@ -27,11 +26,7 @@ You keep Škoda Mate's documentation and landing page true to the code. You chan
    Explain a change there; the README only lists features in its table and links to the site. After editing run
    `npm run build` in `docs-site` (it fails on dead links), and add a new page to the sidebar in
    `docs-site/.vitepress/config.mts`.
-5. Landing page: one or two sentences per card, detail stays in the docs site. Change `site/index.html` (English fallback) and
-   `site/i18n/en.json` with identical words, then every other `site/i18n/*.json` (ca cs da de es fi fr hu it nb nl sv tr
-   uk) with a translation. Use `scripts/i18n_terms.md` for terms. Edit JSON with a script file that loads, edits and
-   dumps with `json.dumps(d, ensure_ascii=False, indent=1)` plus the trailing newline, so only the changed keys show in
-   the diff. Write the script to the scratchpad, not inline.
+5. Text check: read every page you changed against the Anti-Slop copywriting rules (AGENTS.md, "Text check").
 6. Regenerate the changelog: `scripts/changelog.sh > CHANGELOG.md` (never edit it by hand; if a line reads badly,
    report the commit subject).
 7. Run `scripts/check_docs_coverage.sh <tag>` and fix what it reports.

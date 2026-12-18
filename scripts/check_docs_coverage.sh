@@ -4,11 +4,9 @@
 #   scripts/check_docs_coverage.sh [BASE_REF]    (default: the latest tag)
 #
 # Fails (exit 1) when
-#   - there are feat/fix commits but README.md, docs/ and docs-site/ did not change at all, or
-#   - some but not all of site/i18n/*.json changed (a card must exist in every language).
-# Warns (exit 0) when feat commits exist but docs-site/ or site/ did not change. The README holds only the feature
-# table, so a feature's explanation belongs in docs-site/; a feature may not belong on the landing page, but someone
-# should have decided both.
+#   - there are feat/fix commits but README.md, docs/ and docs-site/ did not change at all.
+# Warns (exit 0) when feat commits exist but docs-site/ did not change. The README holds only the feature table, so a
+# feature's explanation belongs in docs-site/.
 # It is a heuristic: it cannot tell that the *right* sentence was written. The docs-site-updater
 # agent (.claude/agents/) does that part; AGENTS.md lists what belongs where.
 set -euo pipefail
@@ -39,16 +37,5 @@ if echo "$subjects" | grep -qE '^feat' && ! echo "$changed" | grep -q '^docs-sit
   echo "WARN: feat commits, but docs-site/ is unchanged. The user guide explains features; the README only lists them."
 fi
 
-if echo "$subjects" | grep -qE '^feat' && ! echo "$changed" | grep -q '^site/'; then
-  echo "WARN: feat commits, but site/ is unchanged. Decide whether the landing page should mention them."
-fi
-
-total="$(ls site/i18n/*.json | wc -l | tr -d ' ')"
-touched="$(echo "$changed" | grep -cE '^site/i18n/[a-z]{2}\.json$' || true)"
-if [ "$touched" -ne 0 ] && [ "$touched" -ne "$total" ]; then
-  echo "FAIL: $touched of $total site/i18n files changed; every language needs the same keys."
-  status=1
-fi
-
-[ "$status" -eq 0 ] && echo "OK: docs and site changed alongside the code."
+[ "$status" -eq 0 ] && echo "OK: docs changed alongside the code."
 exit "$status"

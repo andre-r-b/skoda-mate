@@ -1,9 +1,8 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 
-// The landing page (site/) is the Pages root; these docs are built into its docs/ folder,
-// so they are served from https://steffenr.github.io/skoda-mate/docs/.
-const SITE = 'https://steffenr.github.io/skoda-mate/'
+// The docs are the whole Pages site, served from https://steffenr.github.io/skoda-mate/.
+// Old /docs/ addresses are redirect pages (scripts/docs_redirects.sh).
 
 export default withMermaid(
   defineConfig({
@@ -11,10 +10,10 @@ export default withMermaid(
     description:
       'Documentation for Škoda Mate, the self-hosted trip, charge and remote-control dashboard on the official MyŠkoda Public API.',
     lang: 'en',
-    base: '/skoda-mate/docs/',
+    base: '/skoda-mate/',
     cleanUrls: true,
     lastUpdated: true,
-    head: [['link', { rel: 'icon', href: '/skoda-mate/docs/icon.svg', type: 'image/svg+xml' }]],
+    head: [['link', { rel: 'icon', href: '/skoda-mate/icon.svg', type: 'image/svg+xml' }]],
     themeConfig: {
       logo: '/icon.svg',
       // Sections follow the site map in docs/superpowers/specs/2026-12-18-docs-site-design.md.
@@ -24,7 +23,6 @@ export default withMermaid(
         { text: 'Dashboard', link: '/dashboard/overview' },
         { text: 'Integrations', link: '/integrations/home-assistant' },
         { text: 'Help', link: '/help/faq' },
-        { text: 'Project page', link: SITE },
       ],
       sidebar: [
         {

@@ -17,7 +17,7 @@
 - Lint and types, both gates: `uv run --extra dev ruff check` and `uv run --extra dev mypy` (53 source files).
 - Node 26 for everything under `scripts/dom-smoke` and `docs-site` (`.nvmrc`; CI reads the same file). The app itself
   ships no Node code.
-- Docs site (VitePress, published at `/skoda-mate/docs/`): from `docs-site`, `npm install` once, then `npm run dev` to
+- Docs site (VitePress, published as the Pages root at `/skoda-mate/`): from `docs-site`, `npm install` once, then `npm run dev` to
   preview and `npm run build` (fails on dead links). Structure and plan: `docs/superpowers/specs/2026-12-18-docs-site-design.md`.
 - Demo server (fictional car, no account, no network):
   `DEMO=1 DB_PATH=<scratch>/demo.db uv run uvicorn --factory skoda_mate.web:app --port 8766` (add `DEMO_CARS=2` for two cars, or `DEMO_CARS=3` for a BEV, a PHEV and a diesel; `browser_e2e.mjs` needs `3` for
@@ -77,9 +77,8 @@ answer, but look.
 | A docs page added, moved or removed | `docs-site/.vitepress/config.mts` (nav and sidebar); a moved page keeps its old address as a redirect in `docs-site/public/` |
 | Developer workflow: a command, gate, hook, script, agent or CI job | `README.md` "Development", `AGENTS.md` "Commands" and "Commits" (including the check counts such as "53 source files"), `docs/DASHBOARD.md` for frontend helpers and shell contract |
 | Someone other than the maintainer contributed (code, translation, fix, docs) | `docs-site/about/thanks.md`: one row per person with what they contributed, name from `git shortlog -sne` unless they ask otherwise; extend the row when they contribute again. Bots and tool accounts are not listed. Buy Me a Coffee supporters are added there only with their OK. |
-| Anything a visitor of the landing page would want to know | `site/index.html` plus **all 15** `site/i18n/*.json` files |
 
-Text check (Anti-Slop): every text you write or change, in the docs site, README, landing page or app copy, is checked
+Text check (Anti-Slop): every text you write or change, in the docs site, README or app copy, is checked
 against the copywriting rules of <https://github.com/miqdadbadjuber/Anti-Slop> (`skills/antislop-copywriting/SKILL.md`)
 before it is committed. Check the whole page you touched, not only the new lines, and fix what you find in the same
 change. Look for: empty vocabulary (unlock, seamless, robust, journey), significance inflation, claims without
@@ -88,25 +87,18 @@ but Y" turns, reflexive hedging and intensifiers (really, very, simply), and inv
 plain, specific sentences with a voice. A quick scan: `grep -n -i -E "—|seamless|unlock|robust|simply|really"` over the
 changed files.
 
-Site rules:
+Site rules (the docs are the whole GitHub Pages site, no separate landing page):
 
-- The landing page is static HTML in `site/`; the English text lives twice, as the fallback in `site/index.html` and as
-  `en.json`. Change both, with the same words. Texts are keyed (`data-i18n="c4_p"`); a new card needs a new key in every
-  language file, never an English string left in another language's file.
-- Keep each card to one or two sentences; detail belongs in the docs site (`docs-site/`), not on the landing page.
-- The docs site is English only, Markdown built by VitePress into `/docs/` of the same Pages site. Link between its
+- The docs site is English only, Markdown built by VitePress as the Pages root. Link between its
   pages with site paths (`/integrations/webhooks#events`); from README and `docs/` link to the published page
-  (`https://steffenr.github.io/skoda-mate/docs/…`). `docs/` keeps what is for developers and agents.
-- Edit the JSON with a script that round-trips the file (`json.dumps(d, ensure_ascii=False, indent=1)` plus the trailing
-  newline) so the diff shows only the changed keys. Translate in the voice of the existing text (de/fi/sv etc. use the
-  same terms as the app, see `scripts/i18n_terms.md`).
-- Pages deploys from `main` when `site/**` or `docs-site/**` changes (`.github/workflows/pages.yml`); nothing to run by
+  (`https://steffenr.github.io/skoda-mate/…`). `docs/` keeps what is for developers and agents.
+- Pages deploys from `main` when `docs-site/**` or `docs/screenshots/**` changes (`.github/workflows/pages.yml`); nothing to run by
   hand.
 
 Tools: the `docs-site-updater` subagent (`.claude/agents/`) does the walk above for everything since the last tag; run it
 before a release or when a feature branch is finished. `scripts/check_docs_coverage.sh [tag]` is the gate: it fails when
-feat/fix commits left README, `docs/` and `docs-site/` untouched, or when only some `site/i18n` files changed, and warns
-when feat commits left `docs-site/` or `site/` untouched. It reads commits, so commit the docs first.
+feat/fix commits left README, `docs/` and `docs-site/` untouched, and warns
+when feat commits left `docs-site/` untouched. It reads commits, so commit the docs first.
 
 Changelog: `CHANGELOG.md` is generated, never edited by hand. `scripts/changelog.sh > CHANGELOG.md` lists every release
 tag (newest first, with "Unreleased" on top) as Added (`feat`), Changed (`refactor`, `perf`) and Fixed (`fix`); docs,

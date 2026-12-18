@@ -1,12 +1,12 @@
-name: Deploy site to Pages
+name: Deploy docs to Pages
 
-# Publishes the landing page (site/) as the Pages root and builds the VitePress docs (docs-site/) into its docs/
-# folder, so they are served at /skoda-mate/docs/. The old guide addresses (docs/home-assistant.html,
-# docs/webhooks.html) are redirect pages in docs-site/public/.
+# Builds the VitePress docs (docs-site/) and publishes them as the Pages root, https://steffenr.github.io/skoda-mate/.
+# The old /docs/ addresses stay alive as redirect pages (scripts/docs_redirects.sh). Screenshots live in docs/screenshots/,
+# so a change there redeploys too.
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'docs-site/**', '.nvmrc', '.github/workflows/pages.yml']
+    paths: ['docs-site/**', 'docs/screenshots/**', 'scripts/docs_redirects.sh', '.nvmrc', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,11 +33,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
-      - name: Merge docs into the site
-        run: mkdir -p site/docs && cp -R docs-site/.vitepress/dist/. site/docs/
+      - name: Redirect the old /docs/ addresses
+        run: scripts/docs_redirects.sh docs-site/.vitepress/dist
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: docs-site/.vitepress/dist
       - id: deployment
         uses: actions/deploy-pages@v5

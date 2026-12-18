@@ -136,7 +136,7 @@ quality** card lives on `#/system` (`pages/system.js`, `GET /quality`, `POST /qu
 actions, { onClose })` calls `onClose` once however the dialog closes, and `confirmDialog` resolves `false` on Escape,
 a scrim click and Cancel (only the topmost dialog reacts to Escape). All logic is backend work in `activity.py` and
 `quality.py`; a page only renders what it gets. What the numbers mean, the fixes and the review rules are in
-the [Activity guide](https://steffenr.github.io/skoda-mate/docs/dashboard/activity).
+the [Activity guide](https://steffenr.github.io/skoda-mate/dashboard/activity).
 
 Timeline details (`pages/events.js`): a precision note under the legend, a week line from `summary` above the days, and a
 day line that adds climate, "not heard from", km and cost (prefixed "at least" when `cost_partial`) only when non-zero.
@@ -156,13 +156,13 @@ Its subtitle stays two translated fragments around the number, because `t()` tak
 `pages/stats.js` has the tabs Overview, Charging, Driving and Parked. The two insight tabs are rendered by
 `lib/insight-charging.js` and `lib/insight-driving.js` (data in, nodes out), the weekday × hour grid with its table
 fallback is `lib/heatmap.js`, and the Battery card is `lib/rangecard.js`. One sequence number in `stats.js` stops a late
-answer from drawing over another tab or period. What the numbers mean is in the [Statistics guide](https://steffenr.github.io/skoda-mate/docs/dashboard/statistics).
+answer from drawing over another tab or period. What the numbers mean is in the [Statistics guide](https://steffenr.github.io/skoda-mate/dashboard/statistics).
 
 ## Automation
 `automation.py` names the events of a reading (`collect`), which `recorder.ingest` returns; only the poller passes them
 to `Cloud.dispatch`, which queues webhooks (`webhooks.py`) and publishes them on MQTT. `ha_values.py` holds what Mate
 derives for MQTT. The webhook worker belongs to the app's lifespan, not to the Škoda connection. The Settings card is
-`lib/automation.js`. Events and delivery rules: the [webhooks guide](https://steffenr.github.io/skoda-mate/docs/integrations/webhooks).
+`lib/automation.js`. Events and delivery rules: the [webhooks guide](https://steffenr.github.io/skoda-mate/integrations/webhooks).
 
 ## Quality bar
 Mobile first (360 px), keyboard operable, visible focus, labels on inputs, colour never the only signal, respects

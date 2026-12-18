@@ -9,7 +9,7 @@ no shared code.
 
 > **Personal use only.** Škoda licenses the public API for private use; not for commercial services.
 
-**[Documentation](https://steffenr.github.io/skoda-mate/docs/)** · [Features](#features) · [Screenshots](#screenshots) · [Install](#install) ·
+**[Documentation](https://steffenr.github.io/skoda-mate/)** · [Features](#features) · [Screenshots](#screenshots) · [Install](#install) ·
 [What the API cannot do](#what-the-api-cannot-do) · [Development](#development) · [License](#license)
 
 ## Support
@@ -28,20 +28,20 @@ no shared code.
 | **Trips** | Derived trips, day/month views, search, map, notes, electric and fuel use, refuel flag, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe). A trip costs what the energy in the battery cost, and the Trips total is balanced against the charges of the same days |
 | **Charges** | Sessions with energy, AC/DC, Home/Public, charging curve, cost, CSV export |
 | **Prices** | Your kWh prices (home, public AC, public DC) and a fuel price per litre or kilogram, with a price history so a past trip keeps the price of its date; a trip or a charge can carry its own price. A cheaper home price at set times of the week (night rate, per weekday if needed) splits home charges by when they ran. Also home position; costs recalculate everywhere. A trip costs what the energy in the battery cost: every charge before it, DC stops, solar and cheaper times included, with charging losses. Optional [evcc](https://evcc.io) link prices home charges with their real cost and solar share |
-| **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](https://steffenr.github.io/skoda-mate/docs/dashboard/statistics#projected-range)) |
+| **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](https://steffenr.github.io/skoda-mate/dashboard/statistics#projected-range)) |
 | **Fuel** | Fuel use per trip and month, average consumption, fuel cost, AdBlue range for diesels |
 | **Control** | Charging on/off, charge limit, charge mode and maximum current, charging profiles, climate, auxiliary heater, ventilation |
-| **Statistics** | Monthly distance, electric or fuel consumption, cost split into electricity and fuel; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](https://steffenr.github.io/skoda-mate/docs/dashboard/statistics)); a **Parked** tab with the battery lost while parked ([how it is computed](https://steffenr.github.io/skoda-mate/docs/dashboard/activity#parked-loss)) |
+| **Statistics** | Monthly distance, electric or fuel consumption, cost split into electricity and fuel; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](https://steffenr.github.io/skoda-mate/dashboard/statistics)); a **Parked** tab with the battery lost while parked ([how it is computed](https://steffenr.github.io/skoda-mate/dashboard/activity#parked-loss)) |
 | **Map** | Places the car stood and charged |
-| **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](https://steffenr.github.io/skoda-mate/docs/dashboard/activity#the-timeline)) |
-| **Places** | Named places with radius, colour and per-place prices with their own price history; visits, days, parked time and cost per place ([how places work](https://steffenr.github.io/skoda-mate/docs/how-it-works/places)) |
-| **Settings · System** | Units, language, battery capacity, tank size and fuel unit, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](https://steffenr.github.io/skoda-mate/docs/dashboard/activity#data-quality)) |
+| **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](https://steffenr.github.io/skoda-mate/dashboard/activity#the-timeline)) |
+| **Places** | Named places with radius, colour and per-place prices with their own price history; visits, days, parked time and cost per place ([how places work](https://steffenr.github.io/skoda-mate/how-it-works/places)) |
+| **Settings · System** | Units, language, battery capacity, tank size and fuel unit, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](https://steffenr.github.io/skoda-mate/dashboard/activity#data-quality)) |
 
 Mate recognises the drivetrain from what the API reports (electric, plug-in hybrid, hybrid, petrol, diesel, CNG, LPG)
 and shows only what applies: a diesel has no Charges or Battery page, an electric car no Fuel page, a plug-in hybrid
 both. Full support for hybrids, CNG and LPG is still a follow-up.
 
-Also: up to [five cars](https://steffenr.github.io/skoda-mate/docs/how-it-works/several-cars) with one API key, [Home Assistant](https://steffenr.github.io/skoda-mate/docs/integrations/home-assistant) via MQTT Discovery, [signed webhooks](https://steffenr.github.io/skoda-mate/docs/integrations/webhooks), a [JSON API](https://steffenr.github.io/skoda-mate/docs/integrations/json-api), [evcc](https://steffenr.github.io/skoda-mate/docs/integrations/evcc) for solar charging, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
+Also: up to [five cars](https://steffenr.github.io/skoda-mate/how-it-works/several-cars) with one API key, [Home Assistant](https://steffenr.github.io/skoda-mate/integrations/home-assistant) via MQTT Discovery, [signed webhooks](https://steffenr.github.io/skoda-mate/integrations/webhooks), a [JSON API](https://steffenr.github.io/skoda-mate/integrations/json-api), [evcc](https://steffenr.github.io/skoda-mate/integrations/evcc) for solar charging, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
 
 ## Screenshots
 
@@ -78,13 +78,13 @@ with two months of history, no account needed.
 
 | Guide | |
 |---|---|
-| [Install](https://steffenr.github.io/skoda-mate/docs/getting-started/install) | Docker, `docker run`, file permissions, without Docker |
-| [Unraid](https://steffenr.github.io/skoda-mate/docs/install/unraid) | Community Applications, Compose Manager, autostart |
-| [First-run setup](https://steffenr.github.io/skoda-mate/docs/getting-started/first-run-setup) | Login, setup code, API key, S-PIN, forgotten password |
-| [Configuration](https://steffenr.github.io/skoda-mate/docs/running/configuration) | Environment variables and where to set them |
-| [Security](https://steffenr.github.io/skoda-mate/docs/running/security) | The data folder, sessions, HTTPS, what leaves your network |
-| [Reverse proxy](https://steffenr.github.io/skoda-mate/docs/running/reverse-proxy) | Proxy headers, cookie, Caddy and nginx examples |
-| [Backup and update](https://steffenr.github.io/skoda-mate/docs/running/backup-and-update) | What to back up, updating, moving to another machine |
+| [Install](https://steffenr.github.io/skoda-mate/getting-started/install) | Docker, `docker run`, file permissions, without Docker |
+| [Unraid](https://steffenr.github.io/skoda-mate/install/unraid) | Community Applications, Compose Manager, autostart |
+| [First-run setup](https://steffenr.github.io/skoda-mate/getting-started/first-run-setup) | Login, setup code, API key, S-PIN, forgotten password |
+| [Configuration](https://steffenr.github.io/skoda-mate/running/configuration) | Environment variables and where to set them |
+| [Security](https://steffenr.github.io/skoda-mate/running/security) | The data folder, sessions, HTTPS, what leaves your network |
+| [Reverse proxy](https://steffenr.github.io/skoda-mate/running/reverse-proxy) | Proxy headers, cookie, Caddy and nginx examples |
+| [Backup and update](https://steffenr.github.io/skoda-mate/running/backup-and-update) | What to back up, updating, moving to another machine |
 
 ## What the API cannot do
 
@@ -94,12 +94,12 @@ poll interval and a trip has no route line. Not offered, because the API cannot:
 outside temperature, warning lights, battery health (an estimate is shown instead), push updates and a real wake-up.
 The API does not report battery capacity, tank size or prices either; enter them in Settings and Prices.
 
-How this shapes the app: [the official API](https://steffenr.github.io/skoda-mate/docs/how-it-works/official-api),
-[request budget and polling](https://steffenr.github.io/skoda-mate/docs/how-it-works/request-budget), [wake up car](https://steffenr.github.io/skoda-mate/docs/how-it-works/wake-up),
-[how trips and charges are derived](https://steffenr.github.io/skoda-mate/docs/how-it-works/trips-and-charges) and [costs and prices](https://steffenr.github.io/skoda-mate/docs/how-it-works/costs).
-Integrations: [Home Assistant](https://steffenr.github.io/skoda-mate/docs/integrations/home-assistant), [webhooks](https://steffenr.github.io/skoda-mate/docs/integrations/webhooks),
-[evcc](https://steffenr.github.io/skoda-mate/docs/integrations/evcc) and the [JSON API](https://steffenr.github.io/skoda-mate/docs/integrations/json-api). Stuck? The [FAQ](https://steffenr.github.io/skoda-mate/docs/help/faq),
-[pitfalls](https://steffenr.github.io/skoda-mate/docs/help/pitfalls) and [troubleshooting](https://steffenr.github.io/skoda-mate/docs/help/troubleshooting).
+How this shapes the app: [the official API](https://steffenr.github.io/skoda-mate/how-it-works/official-api),
+[request budget and polling](https://steffenr.github.io/skoda-mate/how-it-works/request-budget), [wake up car](https://steffenr.github.io/skoda-mate/how-it-works/wake-up),
+[how trips and charges are derived](https://steffenr.github.io/skoda-mate/how-it-works/trips-and-charges) and [costs and prices](https://steffenr.github.io/skoda-mate/how-it-works/costs).
+Integrations: [Home Assistant](https://steffenr.github.io/skoda-mate/integrations/home-assistant), [webhooks](https://steffenr.github.io/skoda-mate/integrations/webhooks),
+[evcc](https://steffenr.github.io/skoda-mate/integrations/evcc) and the [JSON API](https://steffenr.github.io/skoda-mate/integrations/json-api). Stuck? The [FAQ](https://steffenr.github.io/skoda-mate/help/faq),
+[pitfalls](https://steffenr.github.io/skoda-mate/help/pitfalls) and [troubleshooting](https://steffenr.github.io/skoda-mate/help/troubleshooting).
 
 ## Development
 
@@ -133,14 +133,14 @@ DEMO=1 DB_PATH=/tmp/demo.db .venv/bin/uvicorn --factory skoda_mate.web:app   # h
 - Commits: one logical change each, subject `type(scope): imperative summary`. Run `git config core.hooksPath .githooks`
   once per clone: `commit-msg` checks the subject and `pre-commit` refuses staged live data and secrets. In Claude Code,
   `/commit-split` groups uncommitted work into such commits and asks before committing.
-- Docs and site: a user-visible change also updates the README, the user guides in `docs-site/` and the landing page
-  (`site/`, 15 languages); `docs/` holds the developer docs.
+- Docs and site: a user-visible change also updates the README, the user guides in `docs-site/`;
+  `docs/` holds the developer docs.
   Before a release, run `scripts/check_docs_coverage.sh` (it compares the commits since the last tag with the changed
   docs); the `docs-site-updater` agent in `.claude/agents/` does the editing. The table of what belongs where is in
   [AGENTS.md](AGENTS.md).
-- Docs site: VitePress in `docs-site/`, published under the landing page at `/docs/` by the Pages workflow. Preview with
+- Docs site: VitePress in `docs-site/`, published as the GitHub Pages site by the Pages workflow. Preview with
   `npm install` and `npm run dev` there (Node 26); `npm run build` fails on dead links and runs in CI.
-- Agent instructions: [AGENTS.md](AGENTS.md). Feature comparison: [feature parity](https://steffenr.github.io/skoda-mate/docs/getting-started/feature-parity).
+- Agent instructions: [AGENTS.md](AGENTS.md). Feature comparison: [feature parity](https://steffenr.github.io/skoda-mate/getting-started/feature-parity).
 
 ### Releasing
 
