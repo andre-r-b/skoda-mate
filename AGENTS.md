@@ -15,7 +15,10 @@
 
 - Tests: `uv run --extra dev pytest -q` (in DDEV: `ddev test`). Keep the suite green; every fix gets a test.
 - Lint and types, both gates: `uv run --extra dev ruff check` and `uv run --extra dev mypy` (53 source files).
-- Node 26 for everything under `scripts/dom-smoke` (`.nvmrc`; CI reads the same file). The app itself ships no Node code.
+- Node 26 for everything under `scripts/dom-smoke` and `docs-site` (`.nvmrc`; CI reads the same file). The app itself
+  ships no Node code.
+- Docs site (VitePress, published at `/skoda-mate/docs/`): from `docs-site`, `npm install` once, then `npm run dev` to
+  preview and `npm run build` (fails on dead links). Structure and plan: `docs/superpowers/specs/2026-12-18-docs-site-design.md`.
 - Demo server (fictional car, no account, no network):
   `DEMO=1 DB_PATH=<scratch>/demo.db uv run uvicorn --factory skoda_mate.web:app --port 8766` (add `DEMO_CARS=2` for two cars, or `DEMO_CARS=3` for a BEV, a PHEV and a diesel; `browser_e2e.mjs` needs `3` for
   its PHEV and diesel checks and skips them otherwise).
@@ -25,7 +28,8 @@
   map disposal; about 45 s), `node i18n_coverage.mjs`,
   `node a11y_axe.mjs http://localhost:8766`, `node a11y_contrast.mjs http://localhost:8766`.
 - Contract check against Škoda's OpenAPI: `.venv/bin/python scripts/check_contract.py`.
-- CI (`.github/workflows/ci.yml`) runs the same four things: `test` (ruff, mypy, pytest with coverage), `frontend`
+- CI (`.github/workflows/ci.yml`) runs the same five things: `test` (ruff, mypy, pytest with coverage), `docs` (the
+  `docs-site` build), `frontend`
   (unit checks, `i18n_extract.mjs --check` and `i18n_coverage.mjs`), `browser` (demo server plus `run.mjs`, `longrun.mjs` and
   `browser_e2e.mjs` with `E2E_PART=click`) and `browser-layout` (the per-language 360 px pass, sharded: `E2E_PART=layout`,
   `E2E_LANGS`, `E2E_SHARD=i/n`; pull requests check fi, de, sv, main and the nightly run check all). Pull requests skip jobs

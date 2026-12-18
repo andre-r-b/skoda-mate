@@ -329,6 +329,8 @@ two or more a car switcher appears in the header. Try it: `DEMO=1 DEMO_CARS=3` f
   Before a release, run `scripts/check_docs_coverage.sh` (it compares the commits since the last tag with the changed
   docs); the `docs-site-updater` agent in `.claude/agents/` does the editing. The table of what belongs where is in
   [AGENTS.md](AGENTS.md).
+- Docs site: VitePress in `docs-site/`, published under the landing page at `/docs/` by the Pages workflow. Preview with
+  `npm install` and `npm run dev` there (Node 26); `npm run build` fails on dead links and runs in CI.
 - Agent instructions: [AGENTS.md](AGENTS.md). Feature comparison: [docs/FEATURE-PARITY.md](docs/FEATURE-PARITY.md).
 
 ### Releasing
