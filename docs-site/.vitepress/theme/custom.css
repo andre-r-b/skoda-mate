@@ -54,3 +54,15 @@ body.mz-open { overflow: hidden; }
 
 /* Extra home page content below the feature cards */
 .home-extra { max-width: 960px; margin: 0 auto; padding: 48px 24px 64px; }
+
+/* Screenshot grid on the home page: two columns, one on narrow screens */
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 24px 0; }
+.shots p { margin: 0; font-size: 14px; line-height: 1.5; }
+.shots img { margin-bottom: 8px; }
+@media (max-width: 640px) { .shots { grid-template-columns: 1fr; } }
+
+/* Screenshots everywhere: a thin frame so dark pictures keep their edge on a dark page */
+.vp-doc img[src*="screenshots"], .vp-doc img[src*=".jpg"] { border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+
+/* A phone screenshot: narrow, not stretched to the page width */
+.vp-doc .phone img { max-width: 280px; }

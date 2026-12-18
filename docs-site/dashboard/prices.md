@@ -3,6 +3,8 @@
 What each kWh and each litre costs you. The API reports no prices, so every cost in Mate starts here. How the prices
 are applied is explained in [Costs and prices](/how-it-works/costs).
 
+![Prices page of the demo Enyaq: the home price and cheaper times](../../docs/screenshots/prices.jpg)
+
 ## Prices per kWh
 
 | Field | Used for |

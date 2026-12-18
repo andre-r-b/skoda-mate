@@ -36,3 +36,14 @@ Cards that do not apply to the car are left out: a diesel has no battery card, a
 A command is sent at once and costs one request. Škoda confirms only that it accepted the request, so the button shows
 "Waiting for the car to confirm …" until the next reading, about 45 seconds later. **Start charging** needs the cable
 plugged in. Everything else is on [Control](/dashboard/control).
+
+## On a phone
+
+The dashboard fits a phone screen. The sidebar becomes a tab bar at the bottom with Overview, Trips, Charges (for cars
+that charge), Control and *More* for the other pages; the header keeps *Refresh now*, *Wake up car* and the theme switch as icons.
+
+<div class="phone">
+
+![The Overview on a phone: the car picture, battery level and the tab bar at the bottom](../../docs/screenshots/overview-mobile.jpg)
+
+</div>

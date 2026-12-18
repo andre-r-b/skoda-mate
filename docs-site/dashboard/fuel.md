@@ -2,6 +2,8 @@
 
 Fuel level, fuel use and fuel cost, for cars with a tank: petrol, diesel, CNG, LPG, hybrids and plug-in hybrids.
 
+![Fuel page of the demo Octavia TDI: fuel level, range, 5.8 l/100 km, AdBlue range and the fuel history](../../docs/screenshots/fuel.jpg)
+
 ## What you see
 
 | Card | Content |

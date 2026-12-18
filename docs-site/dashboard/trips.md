@@ -26,6 +26,8 @@ See [Trips against charges](/how-it-works/costs#trips-against-charges).
 
 Click a trip to open it:
 
+![A trip's page: 36 km from Wiesbaden to Frankfurt, 9.2 kWh, €2.50](../../docs/screenshots/trip.jpg)
+
 - **Distance, odometer, duration, average speed**, with "looks implausible" when the figures cannot be right.
 - **Energy and consumption**, from the change in battery level, and **fuel use**, from the change in fuel level. A
   refuel during the trip is noted and not counted as use.

@@ -4,6 +4,8 @@ The demo runs Mate with a fictional car and about two months of history: no acco
 Škoda. Only the map tiles and the car picture load from the internet, as they do in a real installation. The demo is
 what the screenshots in these docs show.
 
+![The demo Enyaq on the Overview page, with the demo-mode notice on top](../../docs/screenshots/overview.jpg)
+
 ```bash
 docker run --rm -p 8080:8080 -e DEMO=1 steffenr/skoda-mate:latest
 ```

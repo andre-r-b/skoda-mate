@@ -81,6 +81,8 @@ unlinked until the next assignment. Nothing is re-matched when a page loads.
 
 ## Visits, days and totals
 
+![The Home place's page: its radius on the map, visits, days, parked time, energy charged and cost](../../docs/screenshots/place.jpg)
+
 A **visit** is one arrival: a trip that ends inside the place. It lasts until the next trip of that car starts, or
 until now while there is no later trip. The place page lists the visits with arrival, departure, duration and whether
 the visit is "Open now" or "Closed", and sums their parked time.

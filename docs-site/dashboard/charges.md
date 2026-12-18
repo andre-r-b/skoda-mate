@@ -26,6 +26,8 @@ Costs are estimates based on your prices unless you enter the real total.
 
 ## A charge's page
 
+![A DC charge's page: 12.6 kWh from 65 to 80 %, up to 78 kW, with its charging curve](../../docs/screenshots/charge.jpg)
+
 - **Delivered energy**, **battery start → end**, charge target, duration, average and maximum power.
 - **Delivered vs into the battery**: energy from the grid against energy that reached the battery, and the difference
   as charging efficiency. 5 to 15 % loss is normal. Both are estimates.
