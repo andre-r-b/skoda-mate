@@ -7,10 +7,9 @@ worked out from rows Mate already stored. Opening these views costs no request a
 
 ## Periods and time
 
-The 6 and 12 month choices start on the first day of a month, so they line up with the monthly table on the Overview tab.
-That table groups by UTC month, while the period starts at your local midnight, so a charge or trip in the first or last
-hours of a month can fall on the other side of the line. Over **all**, the totals match. Only finished trips and charges
-count.
+The 6 and 12 month choices start on the first day of a month, to line up with the monthly table on the Overview tab.
+That table groups by UTC month, while the period starts at your local midnight, so a trip or charge in the first or
+last hours of a month can land on the other side. Over **all**, the totals match. Only finished trips and charges count.
 
 Heatmaps use your local weekday and hour. A trip found only through an odometer jump (marked ≈) and an inferred or
 imported charge have no measured start time, so they are left out of the heatmaps and counted below them.
