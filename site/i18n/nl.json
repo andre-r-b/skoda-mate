@@ -60,6 +60,7 @@
  "n5": "Accugezondheid (in plaats daarvan wordt een schatting getoond)",
  "n6": "Een bestemming naar de auto sturen",
  "nav_api": "API-grenzen",
+ "nav_docs": "Documentatie",
  "nav_features": "Functies",
  "nav_setup": "Installatie",
  "notes": "<b>Andere wegen:</b> op <b>Unraid</b> installeer je de app uit <a href=\"https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj\"><b>Community Applications</b></a> (zoek <code>skoda-mate</code>), of via template en compose-bestand in de repo. Elke andere NAS met Docker — Synology, Ugreen, QNAP en anderen — gebruikt dezelfde <code>docker-compose.yml</code> of het image van <a href=\"https://hub.docker.com/r/steffenr/skoda-mate\">Docker Hub</a>. <b>DEMO=1</b> start een fictieve Enyaq met 60 dagen geschiedenis als je eerst wilt rondkijken; en voordat een login bestaat, vraagt het installatieformulier om een eenmalige code uit het log bij een publiek adres.",

@@ -60,6 +60,7 @@
  "n5": "Akun kunto (sen sijaan näytetään arvio)",
  "n6": "Kohteen lähettäminen autolle",
  "nav_api": "API-rajoitukset",
+ "nav_docs": "Ohjeet",
  "nav_features": "Ominaisuudet",
  "nav_setup": "Asennus",
  "notes": "<b>Muita tapoja:</b> <b>Unraidissa</b> sovellus asentuu <a href=\"https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj\"><b>Community Applications</b></a>:sta (hae <code>skoda-mate</code>) tai repositorion mallitiedostolla ja compose-tiedostolla. Mikä tahansa Dockeria tukeva NAS — Synology, Ugreen, QNAP ja muut — käyttää samaa <code>docker-compose.yml</code>:a tai kuvaa <a href=\"https://hub.docker.com/r/steffenr/skoda-mate\">Docker Hub</a>ista. <b>DEMO=1</b> käynnistää kuvitteellisen Enyaqin 60 päivän historialla, jos haluat ensin tutustua; ja ennen kuin kirjautuminen on olemassa, asennuslomake pyytää kertakäyttökoodin lokista, kun sivu avataan julkisesta osoitteesta.",

@@ -60,6 +60,7 @@
  "n5": "Стан батареї (замість цього показано оцінку)",
  "n6": "Надіслати пункт призначення на автомобіль",
  "nav_api": "Обмеження API",
+ "nav_docs": "Документація",
  "nav_features": "Можливості",
  "nav_setup": "Встановлення",
  "notes": "<b>Інші шляхи:</b> на <b>Unraid</b> застосунок встановлюється з <a href=\"https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj\"><b>Community Applications</b></a> (пошук <code>skoda-mate</code>) або з шаблоном і compose-файлом у репозиторії. Будь-який інший NAS із Docker — Synology, Ugreen, QNAP та інші — використовує той самий <code>docker-compose.yml</code> або образ із <a href=\"https://hub.docker.com/r/steffenr/skoda-mate\">Docker Hub</a>. <b>DEMO=1</b> запускає вигаданий Enyaq із 60 днями історії, якщо спершу хочете роздивитись; і поки не існує входу, форма налаштування просить одноразовий код із журналу, коли сторінку відкрито з публічної адреси.",

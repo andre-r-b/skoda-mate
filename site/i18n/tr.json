@@ -60,6 +60,7 @@
  "n5": "Batarya sağlığı (yerine bir tahmin gösterilir)",
  "n6": "Araca bir hedef göndermek",
  "nav_api": "API sınırları",
+ "nav_docs": "Belgeler",
  "nav_features": "Özellikler",
  "nav_setup": "Kurulum",
  "notes": "<b>Diğer yollar:</b> <b>Unraid</b>'te uygulama <a href=\"https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj\"><b>Community Applications</b></a>'dan kurulur (<code>skoda-mate</code> arayın) veya depodaki şablon ve compose dosyasıyla kurulur. Docker çalıştıran herhangi bir NAS — Synology, Ugreen, QNAP ve diğerleri — aynı <code>docker-compose.yml</code>'i veya <a href=\"https://hub.docker.com/r/steffenr/skoda-mate\">Docker Hub</a>'daki imajı kullanır. <b>DEMO=1</b>, önce bir göz atmak isterseniz 60 günlük geçmişiyle hayali bir Enyaq başlatır; ve bir oturum açma var olana dek, kurulum formu genel bir adresten erişildiğinde günlükten tek kullanımlık bir kod ister.",

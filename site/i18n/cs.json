@@ -60,6 +60,7 @@
  "n5": "Zdraví baterie (místo toho se zobrazí odhad)",
  "n6": "Odeslání cíle do auta",
  "nav_api": "Limity API",
+ "nav_docs": "Dokumentace",
  "nav_features": "Funkce",
  "nav_setup": "Instalace",
  "notes": "<b>Další cesty:</b> na <b>Unraidu</b> se aplikace instaluje z <a href=\"https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj\"><b>Community Applications</b></a> (hledej <code>skoda-mate</code>), nebo ze šablony a compose souboru v repozitáři. Jakékoli jiné NAS s Dockerem — Synology, Ugreen, QNAP a další — může použít stejný <code>docker-compose.yml</code> nebo image z <a href=\"https://hub.docker.com/r/steffenr/skoda-mate\">Docker Hubu</a>. <b>DEMO=1</b> spustí fiktivní Enyaq s 60 dny historie, pokud se chceš nejdřív rozhlédnout; a dokud neexistuje přihlášení, žádá formulář nastavení při přístupu z veřejné adresy jednorázový kód z logu",

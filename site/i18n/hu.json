@@ -60,6 +60,7 @@
  "n5": "Akkumulátor egészsége (helyette becslés látható)",
  "n6": "Cél küldése az autónak",
  "nav_api": "API-korlátok",
+ "nav_docs": "Dokumentáció",
  "nav_features": "Funkciók",
  "nav_setup": "Telepítés",
  "notes": "<b>Más utak:</b> <b>Unraidon</b> az alkalmazás a <a href=\"https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj\"><b>Community Applications</b></a>-ból települ (keresés: <code>skoda-mate</code>), vagy a repóban lévő sablonnal és compose-fájllal. Bármely Docker-támogató NAS — Synology, Ugreen, QNAP és mások — ugyanazt a <code>docker-compose.yml</code>-t vagy a <a href=\"https://hub.docker.com/r/steffenr/skoda-mate\">Docker Hub</a> képét használja. A <b>DEMO=1</b> fiktív Enyaqqal indul 60 napos történettel, ha először csak körülnéznél; és amíg nincs bejelentkezés, a telepítő űrlap egyszeri kódot kér a naplóból, nyilvános címről érve.",
