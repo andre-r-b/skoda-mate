@@ -67,7 +67,7 @@ answer, but look.
 
 | What changed | Update |
 |---|---|
-| Feature, price or cost rule, page, setting | `README.md` feature table and the section that explains it; the matching page in `docs-site/` (`how-it-works/places.md`, `dashboard/statistics.md`, `dashboard/activity.md`, `integrations/evcc.md`) and `docs/DASHBOARD.md` for the code side; `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out |
+| Feature, price or cost rule, page, setting | `README.md` feature table and the section that explains it; the matching page in `docs-site/` (`dashboard/<page>.md`, one per dashboard page; `how-it-works/*.md` for the rules behind it, such as `costs.md` or `trips-and-charges.md`; `integrations/evcc.md`) and `docs/DASHBOARD.md` for the code side; `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out |
 | MQTT / Home Assistant entity or topic | `docs-site/integrations/home-assistant.md` |
 | Webhook event or payload | `docs-site/integrations/webhooks.md` |
 | Env var, port, data path, image name | `README.md`, `docs-site/install/unraid.md`, `unraid/`, `docker-compose.yml`, `ca_profile.xml` (see Docs in sync) |
