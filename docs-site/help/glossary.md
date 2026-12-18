@@ -22,7 +22,7 @@
 | Place | A named circle on the map (home, work, …) with an optional price. |
 | Probably asleep | The car's last report shows charging, climate or driving but is over 30 minutes old. |
 | Reading | One request to the API and the answer it gives: the car's state at that moment. |
-| Request budget | About 20 requests per hour per car, the limit Škoda sets. |
+| Request budget | The requests per hour per car that Škoda allows. Mate reads the limit from the API's `RateLimit-Limit` header. |
 | S-PIN | Your 4-digit security PIN from the MyŠkoda app, needed only to start the auxiliary heater. Stored encrypted. |
 | SoC | State of charge: the battery level in percent. |
 | SoH | State of health: the battery's remaining capacity. Not reported by the API. |

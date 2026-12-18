@@ -39,7 +39,7 @@ reading is left. See [The counter](/how-it-works/request-budget#the-counter).
 
 ### Why does Mate read the car only every 20 minutes?
 
-Škoda allows about 20 requests per hour per car. Every 20 minutes when parked and every 5 minutes while charging,
+Škoda limits the requests per hour per car, and Mate reads the current limit from the API's headers. Every 20 minutes when parked and every 5 minutes while charging,
 climatising or driving keeps well inside that, with a reserve for your commands. See
 [Request budget and polling](/how-it-works/request-budget).
 

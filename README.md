@@ -39,7 +39,7 @@ no shared code.
 
 Mate recognises the drivetrain from what the API reports (electric, plug-in hybrid, hybrid, petrol, diesel, CNG, LPG)
 and shows only what applies: a diesel has no Charges or Battery page, an electric car no Fuel page, a plug-in hybrid
-both. Full support for hybrids, CNG and LPG is still a follow-up.
+both. Full support for hybrids, CNG and LPG is still open ([issue #67](https://github.com/steffenr/skoda-mate/issues/67)).
 
 Also: up to [five cars](https://steffenr.github.io/skoda-mate/how-it-works/several-cars) with one API key, [Home Assistant](https://steffenr.github.io/skoda-mate/integrations/home-assistant) via MQTT Discovery, [signed webhooks](https://steffenr.github.io/skoda-mate/integrations/webhooks), a [JSON API](https://steffenr.github.io/skoda-mate/integrations/json-api), [evcc](https://steffenr.github.io/skoda-mate/integrations/evcc) for solar charging, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
 
@@ -88,8 +88,8 @@ with two months of history, no account needed.
 
 ## What the API cannot do
 
-Mate uses only Škoda's official API. It returns **one live reading per request**, about **20 requests per hour per
-car**, and **no history**: trips and charges are derived from Mate's own readings, so their times are accurate to the
+Mate uses only Škoda's official API. It returns **one live reading per request**, a **limited number of requests per hour per
+car** (Mate reads the limit from Škoda's response headers), and **no history**: trips and charges are derived from Mate's own readings, so their times are accurate to the
 poll interval and a trip has no route line. Not offered, because the API cannot: lock and unlock, honk and flash,
 outside temperature, warning lights, battery health (an estimate is shown instead), push updates and a real wake-up.
 The API does not report battery capacity, tank size or prices either; enter them in Settings and Prices.

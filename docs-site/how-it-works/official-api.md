@@ -13,7 +13,7 @@ dashboard.
 |---|---|
 | Can Mate lock or unlock the car? | No. The API has no lock operation; the lock state is shown read-only. |
 | Where do trips and charges come from? | Mate derives them from its own readings. The API has no history. See [How trips and charges are derived](/how-it-works/trips-and-charges). |
-| Why only one reading every 20 minutes? | Škoda allows about 20 requests per hour per car. See [Request budget and polling](/how-it-works/request-budget). |
+| Why only one reading every 20 minutes? | Škoda limits the requests per hour per car. See [Request budget and polling](/how-it-works/request-budget). |
 | Why is there no route line on the map? | The car reports no position while driving. |
 | Can I use my MyŠkoda login instead of a key? | No. The unofficial login-based library (myskoda) is end-of-life; Mate uses only the official API. |
 | What happens when the key expires? | Mate shows the expiry date, warns two weeks ahead and stops polling once Škoda rejects the key. Paste a new one under Settings. |
@@ -44,7 +44,7 @@ A part can come back as *unsupported* (the car does not have it), *disabled* (co
 ```mermaid
 flowchart LR
   car[Car] -->|reports when awake| skoda[Škoda cloud]
-  poller[Mate poller] -->|getVehicle, ~20 per hour| skoda
+  poller[Mate poller] -->|getVehicle, limited per hour| skoda
   poller --> db[(SQLite in data/)]
   db --> dash[Dashboard]
   db --> mqtt[Home Assistant via MQTT]

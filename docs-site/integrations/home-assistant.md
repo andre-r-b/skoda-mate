@@ -156,7 +156,7 @@ removes these entities from Home Assistant again.
   may publish to `skoda_mate/+/cmd/#`; Mate's own user needs to read that and to publish to `skoda_mate/#` and `homeassistant/#`),
   and use TLS whenever the broker is reachable from outside your own network.
 - **The auxiliary heater cannot be started over MQTT**: starting it uses your S-PIN. Use Mate's **Control** page for that.
-- Each press is one Škoda request, taken from the same budget as the Control page. Škoda allows about 20 requests per hour per
+- Each press is one Škoda request, taken from the same budget as the Control page. Škoda limits the requests per hour per
   car, so Mate accepts **at most one MQTT command per car every 30 seconds** and drops (and logs) the rest. Avoid automations
   that press buttons in a loop.
 - **Publish commands without `retain`.** The broker sends a retained message again to every new subscriber, so it would come

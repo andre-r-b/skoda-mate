@@ -1,8 +1,9 @@
 # Request budget and polling
 
-Škoda allows about **20 requests per hour per car** and calls that number "not final". Every reading and every command
-is one request. Mate plans its polling around that limit so it never runs into it, and keeps a few requests free for
-what you do in the dashboard.
+Škoda limits the requests per hour per car and calls the limit "not final". It was 20 when the API launched. Mate does
+not assume a number: it reads the limit from the `RateLimit-Limit` header of every answer and shows it on System, under
+Request budget. The top bar counts against that limit minus the reserve. Every reading and every command is one request. Mate plans its polling around that limit so it never runs
+into it, and keeps a few requests free for what you do in the dashboard. Until the first answer arrives it starts from 20.
 
 ## Quick answers
 
@@ -22,8 +23,8 @@ what you do in the dashboard.
 | Parked | every 20 minutes | 3 |
 | Charging, climatising or driving | every 5 minutes | 12 |
 
-**Settings → Polling** changes both. Neither goes below 3 minutes, because 20 requests an hour cannot be kept up any
-faster. The parked interval can be up to 6 hours, the active one up to 1 hour and never longer than the parked one.
+**Settings → Polling** changes both. Neither goes below 3 minutes, because that would use more than the 20 requests an hour
+Škoda started with. The parked interval can be up to 6 hours, the active one up to 1 hour and never longer than the parked one.
 
 After a command Mate reads again 45 seconds later (90 seconds after [Wake up car](/how-it-works/wake-up)), because the
 command's answer only says Škoda accepted it, not what the car did.

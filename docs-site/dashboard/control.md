@@ -7,7 +7,7 @@ does not list is not offered. **System → Capabilities** lists the rest, with t
 
 ## Every command costs a request
 
-Škoda allows about 20 requests per hour per car, and every command uses one. The page shows how many are used this hour
+Škoda limits the requests per hour per car, and every command uses one. The page shows how many are used this hour
 and when the next is free. Commands come out of the reserve that background polling leaves free (see
 [The reserve](/how-it-works/request-budget#the-reserve)).
 

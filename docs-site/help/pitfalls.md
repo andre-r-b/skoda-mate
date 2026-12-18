@@ -67,7 +67,7 @@ its own limits (3 a day, an hour apart). See [Wake up car](/how-it-works/wake-up
 
 **Symptom:** the counter is amber all day, commands say "Škoda's request limit is used up".
 
-Shorter intervals in Settings → Polling read the car more often, but the hour still has about 20 requests. The card
+Shorter intervals in Settings → Polling read the car more often, but the hour still has a fixed number of requests (the limit shown on System, under Request budget). The card
 warns when the schedule would exceed the limit. Keep at least the default reserve for commands.
 
 ## Expecting a restart to read the car at once

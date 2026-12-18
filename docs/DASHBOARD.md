@@ -4,7 +4,7 @@ Vanilla ES modules, no build step, no npm at runtime. Served from `skoda_mate/st
 
 ## Facts that shape every page (read first)
 The data source is the **official MyŠkoda Public API** (see `docs/superpowers/specs/2026-11-23-official-api-rewrite.md`).
-It gives one live reading per request (20 requests/hour/car), **no history**. Therefore:
+It gives one live reading per request (a per-hour request limit per car, read from the `RateLimit-*` headers; 20 at launch), **no history**. Therefore:
 - **Trips and charges are derived by Mate** from snapshots (odometer, parked/driving state, charging power). Label them
   honestly: trip times are accurate to the poll interval, `approx=1` trips were found only through an odometer jump, energy
   needs the battery capacity the user enters in Settings (`overview.needs_capacity`). Costs use a price in effect at the
