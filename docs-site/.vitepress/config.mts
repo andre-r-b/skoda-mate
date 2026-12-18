@@ -17,9 +17,9 @@ export default withMermaid(
     head: [['link', { rel: 'icon', href: '/skoda-mate/docs/icon.svg', type: 'image/svg+xml' }]],
     themeConfig: {
       logo: '/icon.svg',
-      // Sections follow the site map in docs/superpowers/specs/2026-12-18-docs-site-design.md; each fills up as its
-      // pages are written.
+      // Sections follow the site map in docs/superpowers/specs/2026-12-18-docs-site-design.md.
       nav: [
+        { text: 'Install', link: '/getting-started/install' },
         { text: 'How it works', link: '/how-it-works/official-api' },
         { text: 'Dashboard', link: '/dashboard/overview' },
         { text: 'Integrations', link: '/integrations/home-assistant' },
@@ -30,8 +30,10 @@ export default withMermaid(
         {
           text: 'Getting started',
           items: [
-            { text: 'Install (README)', link: 'https://github.com/steffenr/skoda-mate#install' },
+            { text: 'Install', link: '/getting-started/install' },
             { text: 'Unraid', link: '/install/unraid' },
+            { text: 'First-run setup', link: '/getting-started/first-run-setup' },
+            { text: 'Try the demo', link: '/getting-started/demo' },
             { text: 'Compared with leapmotor-mate', link: '/getting-started/feature-parity' },
           ],
         },
@@ -73,6 +75,16 @@ export default withMermaid(
             { text: 'Home Assistant', link: '/integrations/home-assistant' },
             { text: 'Webhooks', link: '/integrations/webhooks' },
             { text: 'evcc', link: '/integrations/evcc' },
+            { text: 'JSON API', link: '/integrations/json-api' },
+          ],
+        },
+        {
+          text: 'Running it',
+          items: [
+            { text: 'Configuration', link: '/running/configuration' },
+            { text: 'Security', link: '/running/security' },
+            { text: 'Reverse proxy', link: '/running/reverse-proxy' },
+            { text: 'Backup and update', link: '/running/backup-and-update' },
           ],
         },
         {

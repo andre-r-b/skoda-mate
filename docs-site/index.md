@@ -10,7 +10,7 @@ hero:
   actions:
     - theme: brand
       text: Install it
-      link: https://github.com/steffenr/skoda-mate#install
+      link: /getting-started/install
     - theme: alt
       text: Project page
       link: https://steffenr.github.io/skoda-mate/
@@ -30,15 +30,15 @@ features:
 
 <div class="vp-doc home-extra">
 
-## These docs are being written
+## Where to start
 
-This site will explain every part of Škoda Mate in depth. **How Mate works** is here: [the official
-API](/how-it-works/official-api), [the request budget](/how-it-works/request-budget), [how trips and charges are
-derived](/how-it-works/trips-and-charges) and [how costs are calculated](/how-it-works/costs), along with the guides for
-Home Assistant, webhooks, evcc and Unraid, [a page for each part of the dashboard](/dashboard/overview), and help when
-something is off: a [FAQ](/help/faq), the [pitfalls](/help/pitfalls) people run into and
-[troubleshooting](/help/troubleshooting). Install, setup and configuration are still in the
-[README](https://github.com/steffenr/skoda-mate#readme).
+New here? [Install](/getting-started/install) Mate, go through the [first-run setup](/getting-started/first-run-setup),
+or [try the demo](/getting-started/demo) first. **How Mate works** explains what the [official
+API](/how-it-works/official-api) allows, [the request budget](/how-it-works/request-budget), [how trips and charges are
+derived](/how-it-works/trips-and-charges) and [how costs are calculated](/how-it-works/costs). Then there is [a page for
+each part of the dashboard](/dashboard/overview), the integrations, [running it safely](/running/security), and help
+when something is off: a [FAQ](/help/faq), the [pitfalls](/help/pitfalls) people run into and
+[troubleshooting](/help/troubleshooting).
 
 ## Quick start
 
