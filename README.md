@@ -29,20 +29,20 @@ no shared code.
 | **Trips** | Derived trips, day/month views, search, map, notes, electric and fuel use, refuel flag, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe). A trip costs what the energy in the battery cost, and the Trips total is balanced against the charges of the same days |
 | **Charges** | Sessions with energy, AC/DC, Home/Public, charging curve, cost, CSV export |
 | **Prices** | Your kWh prices (home, public AC, public DC) and a fuel price per litre or kilogram, with a price history so a past trip keeps the price of its date; a trip or a charge can carry its own price. A cheaper home price at set times of the week (night rate, per weekday if needed) splits home charges by when they ran. Also home position; costs recalculate everywhere. A trip costs what the energy in the battery cost: every charge before it, DC stops, solar and cheaper times included, with charging losses. Optional [evcc](https://evcc.io) link prices home charges with their real cost and solar share |
-| **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](docs/INSIGHTS.md#projected-range)) |
+| **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](https://steffenr.github.io/skoda-mate/docs/dashboard/statistics#projected-range)) |
 | **Fuel** | Fuel use per trip and month, average consumption, fuel cost, AdBlue range for diesels |
 | **Control** | Charging on/off, charge limit, charge mode and maximum current, charging profiles, climate, auxiliary heater, ventilation |
-| **Statistics** | Monthly distance, electric or fuel consumption, cost split into electricity and fuel; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](docs/INSIGHTS.md)); a **Parked** tab with the battery lost while parked ([how it is computed](docs/ACTIVITY.md#parked-loss)) |
+| **Statistics** | Monthly distance, electric or fuel consumption, cost split into electricity and fuel; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](https://steffenr.github.io/skoda-mate/docs/dashboard/statistics)); a **Parked** tab with the battery lost while parked ([how it is computed](https://steffenr.github.io/skoda-mate/docs/dashboard/activity#parked-loss)) |
 | **Map** | Places the car stood and charged |
-| **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](docs/ACTIVITY.md#the-timeline)) |
-| **Places** | Named places with radius, colour and per-place prices with their own price history; visits, days, parked time and cost per place ([how places work](docs/PLACES.md)) |
-| **Settings · System** | Units, language, battery capacity, tank size and fuel unit, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](docs/ACTIVITY.md#data-quality)) |
+| **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](https://steffenr.github.io/skoda-mate/docs/dashboard/activity#the-timeline)) |
+| **Places** | Named places with radius, colour and per-place prices with their own price history; visits, days, parked time and cost per place ([how places work](https://steffenr.github.io/skoda-mate/docs/how-it-works/places)) |
+| **Settings · System** | Units, language, battery capacity, tank size and fuel unit, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](https://steffenr.github.io/skoda-mate/docs/dashboard/activity#data-quality)) |
 
 Mate recognises the drivetrain from what the API reports (electric, plug-in hybrid, hybrid, petrol, diesel, CNG, LPG)
 and shows only what applies: a diesel has no Charges or Battery page, an electric car no Fuel page, a plug-in hybrid
 both. Full support for hybrids, CNG and LPG is still a follow-up.
 
-Also: Home Assistant via MQTT Discovery, [signed webhooks](docs/WEBHOOKS.md), a JSON API, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
+Also: Home Assistant via MQTT Discovery, [signed webhooks](https://steffenr.github.io/skoda-mate/docs/integrations/webhooks), a JSON API, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
 
 ## Screenshots
 
@@ -108,7 +108,7 @@ server.
    uses `/mnt/user/appdata/skoda-mate` and port `8080`.
 2. Switch **Autostart** on for the container in the Docker tab so it comes back with the array.
 
-Autostart, Compose Manager, reverse proxies, updates and backups: [docs/UNRAID.md](docs/UNRAID.md). This route is
+Autostart, Compose Manager, reverse proxies, updates and backups: [the Unraid guide](https://steffenr.github.io/skoda-mate/docs/install/unraid). This route is
 tested on Unraid.
 
 ### DDEV (local development)
@@ -240,7 +240,7 @@ The API returns **one live reading per request** and a short command list. It ha
 | `MQTT_PREFIX` | `skoda_mate` | Discovery and topic prefix. |
 
 In Docker, set them in `.env` next to `docker-compose.yml` (all except `DB_PATH` are forwarded). On Unraid use the
-template fields or `unraid/docker-compose.yml` ([docs/UNRAID.md](docs/UNRAID.md)). In DDEV, `DB_PATH` is in
+template fields or `unraid/docker-compose.yml` ([the Unraid guide](https://steffenr.github.io/skoda-mate/docs/install/unraid)). In DDEV, `DB_PATH` is in
 `.ddev/config.skoda-mate.yaml`. Logins and Škoda keys are never read from the environment.
 
 ## Security
@@ -271,7 +271,7 @@ template fields or `unraid/docker-compose.yml` ([docs/UNRAID.md](docs/UNRAID.md)
 Under **Settings → Automation**, Mate sends **webhooks**: signed JSON to your own URL when a trip or watched charge
 starts or ends, the charge limit is reached, the battery runs low, the car arrives at or leaves one of your places, and
 more. Failed deliveries are retried and logged. Events, payload, signature check and examples:
-[docs/WEBHOOKS.md](docs/WEBHOOKS.md).
+[the webhooks guide](https://steffenr.github.io/skoda-mate/docs/integrations/webhooks).
 
 The webhook secret is stored encrypted, shown once and never logged. The events carry your car's name and VIN and your
 place names to the URL you enter, which may be in your own network.
@@ -286,7 +286,7 @@ current place, parked loss, projected range and data-quality count. For other to
 opt-in (**Allow commands from Home Assistant**); starting the auxiliary heater is not available over MQTT. There is no
 lock entity, because the API cannot lock.
 
-Entities, dashboard and automation examples, troubleshooting: [docs/HOME-ASSISTANT.md](docs/HOME-ASSISTANT.md).
+Entities, dashboard and automation examples, troubleshooting: [the Home Assistant guide](https://steffenr.github.io/skoda-mate/docs/integrations/home-assistant).
 
 ## evcc
 
@@ -303,7 +303,7 @@ it uses local API requests that evcc answers without a login; Mate never calls a
 password. Set it up under
 **Settings → Energy manager (EMS)**; without it, none of this is visible and every charge is priced from your tariff.
 
-Details, the exact endpoints and how sessions are matched: [docs/EVCC.md](docs/EVCC.md).
+Details, the exact endpoints and how sessions are matched: [the evcc guide](https://steffenr.github.io/skoda-mate/docs/integrations/evcc).
 
 ## Several cars
 
@@ -325,13 +325,14 @@ two or more a car switcher appears in the header. Try it: `DEMO=1 DEMO_CARS=3` f
 - Commits: one logical change each, subject `type(scope): imperative summary`. Run `git config core.hooksPath .githooks`
   once per clone: `commit-msg` checks the subject and `pre-commit` refuses staged live data and secrets. In Claude Code,
   `/commit-split` groups uncommitted work into such commits and asks before committing.
-- Docs and site: a user-visible change also updates the README, `docs/` and the landing page (`site/`, 15 languages).
+- Docs and site: a user-visible change also updates the README, the user guides in `docs-site/` and the landing page
+  (`site/`, 15 languages); `docs/` holds the developer docs.
   Before a release, run `scripts/check_docs_coverage.sh` (it compares the commits since the last tag with the changed
   docs); the `docs-site-updater` agent in `.claude/agents/` does the editing. The table of what belongs where is in
   [AGENTS.md](AGENTS.md).
 - Docs site: VitePress in `docs-site/`, published under the landing page at `/docs/` by the Pages workflow. Preview with
   `npm install` and `npm run dev` there (Node 26); `npm run build` fails on dead links and runs in CI.
-- Agent instructions: [AGENTS.md](AGENTS.md). Feature comparison: [docs/FEATURE-PARITY.md](docs/FEATURE-PARITY.md).
+- Agent instructions: [AGENTS.md](AGENTS.md). Feature comparison: [feature parity](https://steffenr.github.io/skoda-mate/docs/getting-started/feature-parity).
 
 ### Releasing
 
