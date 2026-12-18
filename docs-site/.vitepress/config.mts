@@ -20,7 +20,7 @@ export default withMermaid(
       // Sections follow the site map in docs/superpowers/specs/2026-12-18-docs-site-design.md; each fills up as its
       // pages are written.
       nav: [
-        { text: 'How it works', link: '/how-it-works/places' },
+        { text: 'How it works', link: '/how-it-works/official-api' },
         { text: 'Integrations', link: '/integrations/home-assistant' },
         { text: 'Project page', link: SITE },
       ],
@@ -35,7 +35,16 @@ export default withMermaid(
         },
         {
           text: 'How Mate works',
-          items: [{ text: 'Places, prices and the map', link: '/how-it-works/places' }],
+          items: [
+            { text: 'The official API', link: '/how-it-works/official-api' },
+            { text: 'Request budget and polling', link: '/how-it-works/request-budget' },
+            { text: 'Wake up car', link: '/how-it-works/wake-up' },
+            { text: 'How trips and charges are derived', link: '/how-it-works/trips-and-charges' },
+            { text: 'Costs and prices', link: '/how-it-works/costs' },
+            { text: 'Places, prices and the map', link: '/how-it-works/places' },
+            { text: 'Drivetrains', link: '/how-it-works/drivetrains' },
+            { text: 'Several cars', link: '/how-it-works/several-cars' },
+          ],
         },
         {
           text: 'Using the dashboard',

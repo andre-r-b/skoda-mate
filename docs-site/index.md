@@ -17,8 +17,10 @@ hero:
 features:
   - title: Trips and charges
     details: Mate turns the car's live readings into trips and charging sessions, with energy, consumption and cost. Estimates are marked as estimates.
+    link: /how-it-works/trips-and-charges
   - title: What it really cost
     details: Your home, public and fuel prices with their history, cheaper night rates, per-place prices and, with evcc, the solar share of every home charge.
+    link: /how-it-works/costs
   - title: Only real controls
     details: Charging, charge limit, climate and the auxiliary heater, exactly what the official API offers for your car. Nothing it cannot do.
   - title: Home Assistant and webhooks
@@ -30,11 +32,12 @@ features:
 
 ## These docs are being written
 
-This site will explain every part of Škoda Mate in depth: how it reads the car within Škoda's request budget, how trips
-and charges are derived, how costs are calculated, each dashboard page, the integrations, and a FAQ with the pitfalls
-people run into. The guides for Home Assistant, webhooks, evcc, places, statistics, activity and Unraid are here
-already; until the rest is written, the [README](https://github.com/steffenr/skoda-mate#readme) covers install, setup
-and configuration.
+This site will explain every part of Škoda Mate in depth. **How Mate works** is here: [the official
+API](/how-it-works/official-api), [the request budget](/how-it-works/request-budget), [how trips and charges are
+derived](/how-it-works/trips-and-charges) and [how costs are calculated](/how-it-works/costs), along with the guides for
+Home Assistant, webhooks, evcc, places, statistics, activity and Unraid. A page for each part of the dashboard and a FAQ
+with the pitfalls people run into come next; until then, the [README](https://github.com/steffenr/skoda-mate#readme)
+covers install, setup and configuration.
 
 ## Quick start
 
