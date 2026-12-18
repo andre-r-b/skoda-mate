@@ -103,6 +103,6 @@ def test_image_name_is_the_same_everywhere():
         "unraid/docker-compose.yml",
         "unraid/skoda-mate.xml",
         "ca_profile.xml",
-        "docs/UNRAID.md",
+        "docs-site/install/unraid.md",
     ):
         assert IMAGE in (ROOT / path).read_text(), f"{path} does not mention {IMAGE}"

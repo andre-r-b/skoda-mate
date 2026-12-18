@@ -17,21 +17,39 @@ export default withMermaid(
     head: [['link', { rel: 'icon', href: '/skoda-mate/docs/icon.svg', type: 'image/svg+xml' }]],
     themeConfig: {
       logo: '/icon.svg',
-      // Until a guide has moved into these docs, nav and sidebar point at its current home.
+      // Sections follow the site map in docs/superpowers/specs/2026-12-18-docs-site-design.md; each fills up as its
+      // pages are written.
       nav: [
+        { text: 'How it works', link: '/how-it-works/places' },
+        { text: 'Integrations', link: '/integrations/home-assistant' },
         { text: 'Project page', link: SITE },
-        { text: 'Home Assistant', link: `${SITE}docs/home-assistant.html` },
-        { text: 'Webhooks', link: `${SITE}docs/webhooks.html` },
       ],
       sidebar: [
         {
-          text: 'Guides',
+          text: 'Getting started',
           items: [
-            { text: 'Home Assistant', link: `${SITE}docs/home-assistant.html` },
-            { text: 'Webhooks', link: `${SITE}docs/webhooks.html` },
-            { text: 'evcc', link: 'https://github.com/steffenr/skoda-mate/blob/main/docs/EVCC.md' },
-            { text: 'Places', link: 'https://github.com/steffenr/skoda-mate/blob/main/docs/PLACES.md' },
-            { text: 'Unraid', link: 'https://github.com/steffenr/skoda-mate/blob/main/docs/UNRAID.md' },
+            { text: 'Install (README)', link: 'https://github.com/steffenr/skoda-mate#install' },
+            { text: 'Unraid', link: '/install/unraid' },
+            { text: 'Compared with leapmotor-mate', link: '/getting-started/feature-parity' },
+          ],
+        },
+        {
+          text: 'How Mate works',
+          items: [{ text: 'Places, prices and the map', link: '/how-it-works/places' }],
+        },
+        {
+          text: 'Using the dashboard',
+          items: [
+            { text: 'Statistics', link: '/dashboard/statistics' },
+            { text: 'Activity', link: '/dashboard/activity' },
+          ],
+        },
+        {
+          text: 'Integrations',
+          items: [
+            { text: 'Home Assistant', link: '/integrations/home-assistant' },
+            { text: 'Webhooks', link: '/integrations/webhooks' },
+            { text: 'evcc', link: '/integrations/evcc' },
           ],
         },
       ],

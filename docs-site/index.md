@@ -23,7 +23,7 @@ features:
     details: Charging, charge limit, climate and the auxiliary heater, exactly what the official API offers for your car. Nothing it cannot do.
   - title: Home Assistant and webhooks
     details: MQTT discovery creates a device per car, and signed webhooks tell your own scripts when a trip or charge starts or ends.
-    link: https://steffenr.github.io/skoda-mate/docs/home-assistant.html
+    link: /integrations/home-assistant
 ---
 
 <div class="vp-doc home-extra">
@@ -32,8 +32,9 @@ features:
 
 This site will explain every part of Škoda Mate in depth: how it reads the car within Škoda's request budget, how trips
 and charges are derived, how costs are calculated, each dashboard page, the integrations, and a FAQ with the pitfalls
-people run into. Until a guide has moved here, the links in the sidebar take you to its current home, and the
-[README](https://github.com/steffenr/skoda-mate#readme) covers install, setup and configuration.
+people run into. The guides for Home Assistant, webhooks, evcc, places, statistics, activity and Unraid are here
+already; until the rest is written, the [README](https://github.com/steffenr/skoda-mate#readme) covers install, setup
+and configuration.
 
 ## Quick start
 

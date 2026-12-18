@@ -121,11 +121,11 @@ Add them to a dashboard: *Overview → pencil icon → Add card → Tile / Entit
 | Last trip fuel, fuel consumption | `last_trip_fuel_l`, `last_trip_fuel_consumption` | the car's fuel unit: L, kg (CNG, device class weight) or m³; the same per 100 km | fuel cars |
 | Last trip cost | `last_trip_cost` | your currency | electric and/or fuel cost, the same figure as the trip page (electricity: what the energy in the battery cost) |
 | Last charge energy, cost, place | `last_charge_kwh`, `last_charge_cost`, `last_charge_place` | kWh, your currency, text | the last finished charge; only charge-capable cars |
-| Place | `place` | text | the [place](PLACES.md) the car is parked in; unknown while driving or away from your places |
-| Parked loss (7 days), and its cost | `parked_loss_7d_kwh`, `parked_loss_7d_cost` | kWh, your currency | [battery lost while parked](ACTIVITY.md#parked-loss) |
+| Place | `place` | text | the [place](/how-it-works/places) the car is parked in; unknown while driving or away from your places |
+| Parked loss (7 days), and its cost | `parked_loss_7d_kwh`, `parked_loss_7d_cost` | kWh, your currency | [battery lost while parked](/dashboard/activity#parked-loss) |
 | Capacity estimate (from the wall) | `capacity_estimate_kwh` | kWh | wall energy per 100 % from long AC charges, so it includes charging losses; **not** battery health |
-| Projected range at 100 % | `range_at_100_km` | km | [the reported range scaled to a full battery](INSIGHTS.md#projected-range) |
-| Data quality issues | `quality_issues` | count | checks on the [data-quality card](ACTIVITY.md#data-quality) with something open |
+| Projected range at 100 % | `range_at_100_km` | km | [the reported range scaled to a full battery](/dashboard/statistics#projected-range) |
+| Data quality issues | `quality_issues` | count | checks on the [data-quality card](/dashboard/activity#data-quality) with something open |
 
 Parked loss, capacity, range and quality are recalculated at most every 15 minutes, and at once when something happens
 (a trip or charge ends, the cable is plugged in, ...).
@@ -199,7 +199,7 @@ change Home Assistant discovery. Values the broker already holds stay there unti
 
 ### Events
 
-`<prefix>/<VIN>/events` reports what happened, with the same [event names and data as the webhooks](WEBHOOKS.md#events):
+`<prefix>/<VIN>/events` reports what happened, with the same [event names and data as the webhooks](/integrations/webhooks#events):
 
 ```json
 {"id": "5c1f…", "event": "charge.ended", "at": "2026-11-26T18:04:00+00:00",
@@ -207,7 +207,7 @@ change Home Assistant discovery. Values the broker already holds stay there unti
 ```
 
 Events are **not retained** (QoS 0) and are not queued while the broker is unreachable, so an automation never acts on
-an old one. Use a [webhook](WEBHOOKS.md) when an event must not get lost. They are published whether or not the field
+an old one. Use a [webhook](/integrations/webhooks) when an event must not get lost. They are published whether or not the field
 topics are on. `id` is unique per event.
 
 ```yaml

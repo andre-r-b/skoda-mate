@@ -17,7 +17,7 @@ Status per leapmotor-mate feature (from its README), checked against the officia
 | Trip merging | Merge with the next trip, undo, safe against re-imports | Done |
 | Notes on trips and charges | Notes on both | Done |
 | Drive mode / One-Pedal tags | – | Not possible |
-| Events timeline | Activity page: event list with filters and every command logged, plus a day timeline of drive, charge, climate and parked time ([details](ACTIVITY.md)) | Done (times are accurate to the poll interval; unknown when readings are missing) |
+| Events timeline | Activity page: event list with filters and every command logged, plus a day timeline of drive, charge, climate and parked time ([details](/dashboard/activity)) | Done (times are accurate to the poll interval; unknown when readings are missing) |
 | Vampire drain (parked loss) | Statistics, Parked tab and an Overview card: stands of 6 h or more, kWh per day, cost | Adapted (whole-percent readings: short stands fall below the detection floor; unrecorded charges are excluded) |
 | Data-quality check | System card with severity, Fix for open trips, open charges and near-duplicate trips (the card's fixes lose nothing, "Undo merge" restores; the card explains each fix before it runs; exact start-and-end copies are removed by the startup clean-up), Mark as reviewed / Undo | Done (new) |
 | Charges: AC/DC, energy, curve, cost | Charges list/detail, curve, cost (tariff or manual), Home vs Public | Adapted (measured when seen live, otherwise inferred from battery levels and clearly marked) |
@@ -36,11 +36,11 @@ Status per leapmotor-mate feature (from its README), checked against the officia
 | Navigation: send destination | – | Not possible |
 | Vehicle software update info | – | Not possible |
 | Statistics (monthly, cost, consumption) | Statistics with odometer-based distance, electric **or fuel** consumption, cost split, coverage note and info popup | Done |
-| Charging insight (power, curve, cost per kWh, where and when) | Statistics, Charging tab ([details](INSIGHTS.md#charging)) | Adapted (power and curve only from charges Mate measured) |
-| Driving insight (destinations, trip lengths, consumption trend) | Statistics, Driving tab, with a yearly distance projection after 60 days ([details](INSIGHTS.md#driving)) | Adapted (no speed, route or elevation: the API reports none) |
-| Range trend | Battery page, projected range at 100 % ([details](INSIGHTS.md#projected-range)) | Adapted (from the range the car reports; not battery health) |
+| Charging insight (power, curve, cost per kWh, where and when) | Statistics, Charging tab ([details](/dashboard/statistics#charging)) | Adapted (power and curve only from charges Mate measured) |
+| Driving insight (destinations, trip lengths, consumption trend) | Statistics, Driving tab, with a yearly distance projection after 60 days ([details](/dashboard/statistics#driving)) | Adapted (no speed, route or elevation: the API reports none) |
+| Range trend | Battery page, projected range at 100 % ([details](/dashboard/statistics#projected-range)) | Adapted (from the range the car reports; not battery health) |
 | Home Assistant via MQTT | Discovery with only the entities the car supports (battery/charging for BEV and PHEV, fuel for combustion and hybrid cars, tracker, Mate's own trip and charge values; buttons and charge-limit slider opt-in via "Allow commands from Home Assistant", no aux-heater start); set up in the dashboard with connection test and live status, reconnects and re-announces after a capability change | Done |
-| Automation: MQTT field and event topics, webhooks | One retained topic per value, an event topic, and signed webhooks with retries and a delivery log under Settings → Automation ([details](WEBHOOKS.md)) | Done (events only for what Mate watched, not for inferred charges) |
+| Automation: MQTT field and event topics, webhooks | One retained topic per value, an event topic, and signed webhooks with retries and a delivery log under Settings → Automation ([details](/integrations/webhooks)) | Done (events only for what Mate watched, not for inferred charges) |
 | Settings: units, language, theme | km/mi, fifteen languages, light/dark/auto | Done |
 | Login, setup wizard | First-run setup, dashboard login, encrypted API key | Done |
 | Diagnostics bundle, raw data | System page, redacted download, raw viewer | Done |
@@ -53,4 +53,4 @@ Trip merging (with undo, import-safe) was built later.
 
 Deliberately not built:
 - **Dynamic prices in Mate itself:** they need the real charging power over time and a price feed. Charges Mate did not watch only have a time window, so such a price would be a guess shown as a number; evcc covers them for its wallbox. Mate's own cheaper home times (fixed windows, issue #94) apply only to charges it watched start and end: an inferred charge or a guessed end keeps the plain home price.
-- **Native review for the new languages:** about 1,400 texts per language, where wrong translations look finished and mislead. The catalogs are complete and checked for placeholders and plurals, but this batch is machine-drafted; [TRANSLATIONS.md](TRANSLATIONS.md) tracks the review state until a speaker checks each language.
+- **Native review for the new languages:** about 1,400 texts per language, where wrong translations look finished and mislead. The catalogs are complete and checked for placeholders and plurals, but this batch is machine-drafted; [TRANSLATIONS.md](https://github.com/steffenr/skoda-mate/blob/main/docs/TRANSLATIONS.md) tracks the review state until a speaker checks each language.

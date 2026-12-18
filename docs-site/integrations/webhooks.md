@@ -28,7 +28,7 @@ than the change, and something that starts and ends between two readings is not 
 | `soc.low` | the charge level fell below your threshold (default 20 %), once per crossing | `soc`, `threshold` |
 | `climate.started`, `climate.ended` | air conditioning, heating or ventilation | `state` |
 | `doors.opened`, `windows.opened` | | – |
-| `geofence.left`, `geofence.entered` | a drive ended somewhere other than the previous one ([places](PLACES.md)); driving through a place fires nothing | `place_id`, `place` |
+| `geofence.left`, `geofence.entered` | a drive ended somewhere other than the previous one ([places](/how-it-works/places)); driving through a place fires nothing | `place_id`, `place` |
 | `poll.failed` | three readings in a row failed; sent once until one succeeds | `failures`, `kind`, `error` |
 
 `start_place`, `end_place` and `place` are the names of your places, or `null`. Unknown values are `null`.
@@ -116,7 +116,7 @@ action:
 ```
 
 Use `http://<home-assistant>:8123/api/webhook/skoda-mate` as the URL. The same events are also published over
-[MQTT](HOME-ASSISTANT.md#events).
+[MQTT](/integrations/home-assistant#events).
 
 ## API
 

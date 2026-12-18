@@ -178,4 +178,4 @@ cdnjs.
 - "Show my position" uses the browser's geolocation; the position stays in the browser.
 - Like every other setting, places are in the SQLite database, so a database backup includes them.
 
-See also: [the dashboard developer guide](DASHBOARD.md) for the API and page contract.
+See also: [the dashboard developer guide](https://github.com/steffenr/skoda-mate/blob/main/docs/DASHBOARD.md) for the API and page contract.

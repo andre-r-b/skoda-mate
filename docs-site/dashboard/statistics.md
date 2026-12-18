@@ -17,7 +17,7 @@ imported charge have no measured start time, so they are left out of the heatmap
 
 | Figure | What it is |
 | --- | --- |
-| Energy, cost | All charges, including inferred and imported ones. Cost follows the [price order](PLACES.md). |
+| Energy, cost | All charges, including inferred and imported ones. Cost follows the [price order](/how-it-works/places). |
 | "at least" | Some charges in the sum have no known cost (usually unknown energy). They are not counted as zero. |
 | Cost per kWh | Cost divided by energy, over charges where both are known. |
 | Measured share | The share of the energy that Mate saw being charged. The rest was inferred or imported. |
@@ -31,7 +31,7 @@ A period with only inferred charges shows energy and cost, and no power or curve
 
 ## Driving
 
-- **Top destinations** use the name of the [place](PLACES.md) a trip ended in, else the address, else "Unknown place".
+- **Top destinations** use the name of the [place](/how-it-works/places) a trip ended in, else the address, else "Unknown place".
 - **Trip lengths** are counted in the steps 0–5, 5–20, 20–50, 50–100 and 100 km or more.
 - **Average duration** leaves out trips with estimated times.
 - **Consumption trend** is the monthly consumption of the Overview tab.
