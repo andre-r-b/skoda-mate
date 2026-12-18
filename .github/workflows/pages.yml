@@ -1,8 +1,8 @@
 name: Deploy site to Pages
 
 # Publishes the landing page (site/) as the Pages root and builds the VitePress docs (docs-site/) into its docs/
-# folder, so they are served at /skoda-mate/docs/. The hand-written pages already in site/docs/ stay until their
-# guides have moved into docs-site/.
+# folder, so they are served at /skoda-mate/docs/. The old guide addresses (docs/home-assistant.html,
+# docs/webhooks.html) are redirect pages in docs-site/public/.
 on:
   push:
     branches: [main]
@@ -34,7 +34,7 @@ jobs:
           npm ci --no-audit --no-fund
           npm run build
       - name: Merge docs into the site
-        run: cp -R docs-site/.vitepress/dist/. site/docs/
+        run: mkdir -p site/docs && cp -R docs-site/.vitepress/dist/. site/docs/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
