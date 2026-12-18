@@ -6,8 +6,9 @@
 # Fails (exit 1) when
 #   - there are feat/fix commits but README.md, docs/ and docs-site/ did not change at all, or
 #   - some but not all of site/i18n/*.json changed (a card must exist in every language).
-# Warns (exit 0) when feat commits exist but site/ did not change; a feature may not belong on the
-# landing page, but someone should have decided that.
+# Warns (exit 0) when feat commits exist but docs-site/ or site/ did not change. The README holds only the feature
+# table, so a feature's explanation belongs in docs-site/; a feature may not belong on the landing page, but someone
+# should have decided both.
 # It is a heuristic: it cannot tell that the *right* sentence was written. The docs-site-updater
 # agent (.claude/agents/) does that part; AGENTS.md lists what belongs where.
 set -euo pipefail
@@ -32,6 +33,10 @@ status=0
 if ! echo "$changed" | grep -qE '^(README\.md|docs/|docs-site/)'; then
   echo "FAIL: README.md, docs/ and docs-site/ are unchanged since $base."
   status=1
+fi
+
+if echo "$subjects" | grep -qE '^feat' && ! echo "$changed" | grep -q '^docs-site/'; then
+  echo "WARN: feat commits, but docs-site/ is unchanged. The user guide explains features; the README only lists them."
 fi
 
 if echo "$subjects" | grep -qE '^feat' && ! echo "$changed" | grep -q '^site/'; then
