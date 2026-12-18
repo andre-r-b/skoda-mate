@@ -39,9 +39,9 @@ A trip whose odometer moved less than 0.5 km is dropped: the car moved, but not 
 ### A drive Mate missed
 
 A short drive can start and end between two readings. Mate then sees only that the odometer moved while the car was
-parked both times. It records a trip marked **≈** (approximate), placed before the second reading at 45 km/h. If the
-jump implies more than 250 km/h on average, it is not a trip: the odometer source changed or readings were lost for a
-long while. Mate leaves an `odometer_jump` entry in Activity instead.
+parked both times. It records a trip marked **≈**, placed before the second reading at 45 km/h. If the jump implies
+more than 250 km/h on average, it is no trip (the odometer source changed, or readings were lost for long) and Mate
+leaves an `odometer_jump` entry in Activity.
 
 ### What a trip carries
 
@@ -61,10 +61,10 @@ plug-in hybrid is not stored as an electric trip.
 
 ### Merging and splitting
 
-A short stop (fuel, a bakery) splits one journey into two trips. **Merge with the next trip**, on a trip's page, joins it
-with the trip after it when they are at most 6 hours apart, up to 12 parts in all. Distance and energy are added up. The
-first trip keeps its id, note and links, and the original rows are stored, so the merge can be undone and a later CSV
-import does not bring the parts back.
+A short stop (fuel, a bakery) splits one journey into two trips. **Merge with the next trip**, on a trip's page, joins
+it with the next one if they are at most 6 hours apart, up to 12 parts. Distance and energy are added. The first trip
+keeps its id, note and links. The original rows are stored, so you can undo the merge, and a later CSV import does not
+bring the parts back.
 
 ## Charges
 

@@ -25,40 +25,33 @@ and charge counts on a place therefore include all cars.
 
 ## Adding, editing and deleting
 
-The **Places** page has one map and two lists. It says what the map does: "Click a circle on the map to edit its
-place. Click an empty spot to add a place."
+The **Places** page has one map and two lists: click a circle to edit its place, click an empty spot to add one.
 
-- **Add place** uses the car's current parking position when it is parked and reported. While driving or without a
-  reported position, Mate asks you to pick the point on the map instead ("The car is not parked. Click the map to
-  choose a place.").
-- **Clicking an empty spot** on the map opens the same form at that point. In the form, **Pick on the map** closes it
-  for the next click and keeps every field you already typed.
-- **Detected places** lists parking spots that no place covers yet (grouped within about 100 m). **Name this place**
-  opens the form at that spot.
-- **Edit** on a row, or a click on a place circle, opens the stored place.
+- **Add place** uses the car's parking position when it is parked and reported. Otherwise Mate asks you to pick the point
+  on the map.
+- **Clicking an empty spot** opens the same form there. **Pick on the map** closes the form for the next click and keeps
+  what you typed.
+- **Detected places** lists parking spots no place covers yet (grouped within about 100 m). **Name this place** opens
+  the form at that spot.
+- **Edit** on a row, or a click on a circle, opens the stored place.
 
-The form holds name, kind, radius, colour, position, the three prices and **Free**. It enforces two rules: "A home
-place keeps its kind.", and a free place cannot have a price ("A free place cannot have a price." appears while
-**Free** is checked).
+The form holds name, kind, radius, colour, position, the three prices and **Free**. A home place keeps its kind, and a
+free place cannot have a price.
 
-Deleting a place asks "Delete this place?" and explains that trips and charges at this place lose their link and that
-this cannot be undone. The trips, charges and visits themselves are not deleted. The home place cannot be deleted or
-changed to another kind, but its position, name, radius, colour and prices can change.
+Deleting a place asks for confirmation and explains that trips and charges there lose their link. They are not deleted.
 
 ## One home place
 
-There is exactly one place of kind Home, enforced by the database. It is the place the Prices page points to and the
-one whose kind marks a charge as home.
+There is exactly one place of kind Home, enforced by the database. The Prices page points to it, and its kind marks a
+charge as home. It can be renamed, moved and resized, but not deleted or changed to another kind.
 
-- An older database that still has home coordinates under Prices gets the Home place on the first start after the
-  update, with the old radius clamped to 20–5000 m. Home coordinates sent by older clients still move it.
-- The home place can be renamed, moved and resized, but not changed to another kind and not deleted.
-- **Prices → Home place** shows the home place with its radius and visits, and offers **Edit home place** and **Use
-  current parking position**. The second button moves the home centre to where the car is parked now and keeps the
-  radius; it needs a parked car with a reported position.
-- Saving the prices themselves never moves the home place.
-- A new installation has no home place until one is created: **Prices → Home place → Add home place**, or a place
-  with kind Home on the Places page.
+- An older database with home coordinates under Prices gets the Home place on the first start after the update, with
+  the old radius clamped to 20–5000 m. Home coordinates sent by older clients still move it.
+- **Prices → Home place** shows it with radius and visits, and offers **Edit home place** and **Use current parking
+  position**. The second moves the centre to where the car is parked now (it needs a parked car with a reported position)
+  and keeps the radius.
+- Saving prices never moves the home place.
+- A new installation has none until you create one: **Prices → Home place → Add home place**, or a place of kind Home.
 
 ## How a trip or charge finds its place
 
@@ -74,10 +67,12 @@ A trip has two independent matches, one for its start and one for its end. A cha
 point outside every circle gets no place; the trip endpoint or charge stays unlinked until a place covers it.
 
 Matching runs when a place is created or edited, when Mate records, imports or merges a trip or charge, and once at
-every start. Creating or editing a place **recomputes every existing trip and charge**, not only new rows, so old
-history moves with it. Shrinking a radius can therefore unlink rows that used to be inside; enlarging it can pick up
-older ones. Deleting a place clears its links instead of re-matching them, so a row another place also covers stays
-unlinked until the next assignment. Nothing is re-matched when a page loads.
+every start. Never when a page loads.
+
+- Creating or editing a place **recomputes every existing trip and charge**, so history moves with it. A smaller radius
+  can unlink rows; a larger one can pick up older ones.
+- Deleting a place clears its links without re-matching, so a row another place also covers stays unlinked until the
+  next assignment.
 
 ## Visits, days and totals
 
@@ -110,9 +105,9 @@ A place sets its own rate as soon as it has any price or is marked **Free**:
 - **Session fee** (0–1000) is added once per charge.
 - **Free** means a deliberate zero. A free place cannot carry a price.
 
-So a charge at a place with 0.50 per kWh, 0.02 per minute and a 1.00 session fee, 20 kWh over 60 minutes, costs
-20 × 0.50 + 60 × 0.02 + 1.00 = 12.20. If a needed value is missing, the cost is unknown, not zero: a per-kWh price
-with no energy, or a per-minute price with no duration, gives no number. A session fee alone still costs the fee.
+Example: 20 kWh over 60 minutes at 0.50 per kWh, 0.02 per minute and a 1.00 session fee costs
+20 × 0.50 + 60 × 0.02 + 1.00 = 12.20. A missing value makes the cost unknown, not zero: a per-kWh price with no energy,
+or a per-minute price with no duration, gives no number. A session fee alone still costs the fee.
 
 A place's rate applies to charges at that place; a charge's own price per kWh wins over it. A trip, and energy lost
 while parked, cost what the energy in the battery cost, so a place's rate reaches them only through the charges made
@@ -120,11 +115,12 @@ there (see `DASHBOARD.md`, issue #100), unless the trip carries its own price.
 
 ### A place's price history
 
-A place's rate is dated, like the prices on **Prices**: a charge uses the rate that was in effect when it started.
-Changing a price in the place form asks **Price applies from** (default today); charges before that date keep their
-old price ("Charges before this date keep their old price."). The place detail's **Price history** card lists every
-rate, newest first, and can add a change for any date, edit one or delete one; the last one cannot be deleted. A rate
-dated in the future becomes the place's current rate on its day.
+A place's rate is dated, like the prices on **Prices**: a charge uses the rate in effect when it started.
+
+- Changing a price in the place form asks **Price applies from** (default today). Earlier charges keep their old price.
+- The place detail's **Price history** card lists every rate, newest first. You can add a change for any date, edit one
+  or delete one, except the last.
+- A rate dated in the future becomes current on its day.
 
 A new place, and every place that existed before this history, starts with one rate valid from 1970, so creating a
 place still prices all charges linked to it, and an upgrade changes no figure.
@@ -155,31 +151,23 @@ The **Map** page draws every place as a filled circle in its colour and names th
 with visits, days and last seen. A click on a circle opens that place. Detected clusters without a place keep their
 reading count, which measures parking time rather than visits.
 
-Crowded maps cluster their pins:
+Crowded maps cluster their pins into numbered badges that split as you zoom in. Trip start and end pins and dragged pins
+stay outside the clusters. If the clustering file (pinned to 1.5.3 on cdnjs, with integrity hashes) cannot load, the map
+shows plain pins. Clustering adds no request to Mate's API and none to Škoda.
 
-- pins group into numbered badges and split apart as you zoom in; the plugin is pinned to 1.5.3 from cdnjs with
-  integrity hashes;
-- trip start and end pins and dragged pins stay outside the clusters, so a start/end pair remains readable;
-- if the clustering file cannot load, the map shows plain pins instead; it never goes blank;
-- clustering is a browser enhancement: it adds no request to Mate's API and no Škoda request.
-
-By default the map loads the **newest 1000** rows per layer (parked spots, charges, trip start/end). When a layer
-reaches that cap, the page says "Showing only the newest 1000 per layer." and offers **Show all**, which raises the
-cap to **2000** and, if a layer still fills it, notes "Showing the newest 2000 per layer.". The server accepts a limit
-from 1 to 2000.
-Layers are drawn from the local database; map tiles come from OpenStreetMap, with Leaflet 1.9.4 also loaded from
-cdnjs.
+By default the map loads the **newest 1000** rows per layer (parked spots, charges, trip start/end). A layer at the
+cap shows "Showing only the newest 1000 per layer." and **Show all**, which raises the cap to **2000**. The server
+accepts a limit from 1 to 2000. Layers come from the local database; map tiles come from OpenStreetMap, and Leaflet 1.9.4
+from cdnjs.
 
 ## Local-only data flow
 
-- Places, links, visits and computed costs are local SQL. No place feature calls Škoda, MQTT or another service, so
-  the request budget is unchanged.
-- Geofences and prices are never sent to Škoda. The car API only receives the normal read requests and the commands
-  you trigger.
-- A map is the one place where the browser talks to the outside world: Leaflet and the clustering plugin come from
-  cdnjs, and map tiles come from OpenStreetMap. These requests reveal your IP address and the map area you are looking
-  at, not place names, prices or visit history. No map, no such request.
+- Places, links, visits and costs are local SQL. No place feature calls Škoda, MQTT or another service, so the request
+  budget is unchanged. Geofences and prices are never sent to Škoda.
+- The map is the one place where the browser talks to the outside: Leaflet and the clustering plugin come from cdnjs, and
+  tiles from OpenStreetMap. Those requests reveal your IP address and the map area you look at, not place names, prices
+  or visits. No map, no such request.
 - "Show my position" uses the browser's geolocation; the position stays in the browser.
-- Like every other setting, places are in the SQLite database, so a database backup includes them.
+- Places are in the SQLite database, so a database backup includes them.
 
 See also: [the dashboard developer guide](https://github.com/steffenr/skoda-mate/blob/main/docs/DASHBOARD.md) for the API and page contract.

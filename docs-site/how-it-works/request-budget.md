@@ -1,9 +1,11 @@
 # Request budget and polling
 
-Škoda limits the requests per hour per car and calls the limit "not final". It was 20 when the API launched. Mate does
-not assume a number: it reads the limit from the `RateLimit-Limit` header of every answer and shows it on System, under
-Request budget. The top bar counts against that limit minus the reserve. Every reading and every command is one request. Mate plans its polling around that limit so it never runs
-into it, and keeps a few requests free for what you do in the dashboard. Until the first answer arrives it starts from 20.
+Škoda limits the requests per hour per car and calls the limit "not final". It was 20 at launch. Mate assumes no
+number: it reads the limit from the `RateLimit-Limit` header of every answer (20 until the first one arrives) and shows
+it on System, under Request budget. The top bar counts against that limit minus the reserve.
+
+Every reading and every command is one request. Mate plans its polling to stay inside the limit and keeps a few
+requests free for what you do in the dashboard.
 
 ## Quick answers
 

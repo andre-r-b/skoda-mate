@@ -57,10 +57,15 @@ A charge without energy has an unknown cost under 2, 4 and 5.
 
 ### Home or public
 
-The price kind follows from where the charge happened, in this order: your choice on the charge, then the place it is
-linked to (a home place is home, any other place is public), then an evcc session (home), then DC (public), then the
-distance to the home position on the Prices page (within its radius is home). When none of these says anything, the
-home price is used and the cost is marked as a guess.
+The price kind follows from where the charge happened. Mate takes the first of these that applies:
+
+1. Your choice on the charge.
+2. The place it is linked to: a home place is home, any other place is public.
+3. An evcc session: home.
+4. DC charging: public.
+5. The distance to the home position on the Prices page: within its radius is home.
+
+If none applies, the home price is used and the cost is marked as a guess.
 
 ## What a trip costs
 
@@ -71,9 +76,9 @@ new price = (level before × old price + level added × rate of the charge) ÷ l
 rate of the charge = what the charge cost ÷ kWh that reached the battery
 ```
 
-So a DC stop raises the price of the trips after it, a solar charge lowers it, a night-rate charge counts at the night
-rate, and charging losses are inside the price: you pay per kWh from the wall and use per kWh in the battery. Driving
-never moves the price. A charge with an unknown cost leaves it as it is; a free charge moves it, because 0 is a price.
+So a DC stop raises the price of the trips after it, a solar charge lowers it, and a night-rate charge counts at the
+night rate. Charging losses are inside the price: you pay per kWh from the wall and use per kWh in the battery. Driving
+never moves the price. A charge with unknown cost leaves it as it is; a free charge moves it, because 0 is a price.
 
 Before the first priced charge, the battery holds energy at the home price of that moment plus charging losses, so
 imported trip history keeps a cost.
