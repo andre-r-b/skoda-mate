@@ -13,8 +13,8 @@ You keep Škoda Mate's documentation true to the code. You change README, `docs/
    "Docs in sync" rule.
 2. Find the range: `git describe --tags --abbrev=0` gives the last tag. List `git log --no-merges --oneline <tag>..HEAD`
    and `git diff --stat <tag>..HEAD`. Read the diffs of every `feat` and `fix` commit, not just the subjects.
-3. Developer-facing changes count too (a command, gate, hook, script, agent, CI job, check count): update README
-   "Development" and AGENTS.md "Commands" / "Commits" as the table says.
+3. Developer-facing changes count too (a command, gate, hook, script, agent, CI job, check count): update CONTRIBUTING.md
+   and AGENTS.md "Commands" / "Commits" as the table says.
    For each user-visible change, walk the table in AGENTS.md and decide per row: update, or "nothing to change" with a
    reason. Check what the docs already say first (`git diff <tag>..HEAD -- README.md docs docs-site site`); the commits often
    already updated them, so do not duplicate.
@@ -23,7 +23,7 @@ You keep Škoda Mate's documentation true to the code. You change README, `docs/
    The user guides are Markdown pages in `docs-site/` (English only): `getting-started/` (install, setup, demo),
    `how-it-works/` (the rules behind the data), `dashboard/` (one page per dashboard page), `integrations/`,
    `running/` (configuration, security, reverse proxy, backup) and `help/` (FAQ, pitfalls, troubleshooting, glossary).
-   Explain a change there; the README only lists features in its table and links to the site. After editing run
+   Explain a change there; the README holds only a pitch and a quick start and links to the site. After editing run
    `npm run build` in `docs-site` (it fails on dead links), and add a new page to the sidebar in
    `docs-site/.vitepress/config.mts`.
 5. Text check: read every page you changed against the Anti-Slop copywriting rules (AGENTS.md, "Text check").

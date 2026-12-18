@@ -81,8 +81,8 @@ mkdir -p data && DB_PATH=./data/skoda_mate.db .venv/bin/uvicorn --factory skoda_
 
 Then open `http://localhost:8000/setup`.
 
-Working on the code? The repository ships a DDEV setup; see "Development" in the
-[README](https://github.com/steffenr/skoda-mate#development).
+Working on the code? The repository ships a DDEV setup; see
+[CONTRIBUTING.md](https://github.com/steffenr/skoda-mate/blob/main/CONTRIBUTING.md).
 
 ## Next
 

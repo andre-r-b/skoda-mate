@@ -5,7 +5,7 @@
 #
 # Fails (exit 1) when
 #   - there are feat/fix commits but README.md, docs/ and docs-site/ did not change at all.
-# Warns (exit 0) when feat commits exist but docs-site/ did not change. The README holds only the feature table, so a
+# Warns (exit 0) when feat commits exist but docs-site/ did not change. The README holds only a pitch and a quick start, so a
 # feature's explanation belongs in docs-site/.
 # It is a heuristic: it cannot tell that the *right* sentence was written. The docs-site-updater
 # agent (.claude/agents/) does that part; AGENTS.md lists what belongs where.
@@ -34,7 +34,7 @@ if ! echo "$changed" | grep -qE '^(README\.md|docs/|docs-site/)'; then
 fi
 
 if echo "$subjects" | grep -qE '^feat' && ! echo "$changed" | grep -q '^docs-site/'; then
-  echo "WARN: feat commits, but docs-site/ is unchanged. The user guide explains features; the README only lists them."
+  echo "WARN: feat commits, but docs-site/ is unchanged. The user guide explains features; the README does not."
 fi
 
 [ "$status" -eq 0 ] && echo "OK: docs changed alongside the code."

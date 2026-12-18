@@ -67,7 +67,7 @@ answer, but look.
 
 | What changed | Update |
 |---|---|
-| Feature, price or cost rule, page, setting | `README.md` feature table (detail stays in the docs site); the matching page in `docs-site/` (`dashboard/<page>.md`, one per dashboard page; `how-it-works/*.md` for the rules behind it, such as `costs.md` or `trips-and-charges.md`; `integrations/evcc.md`) and `docs/DASHBOARD.md` for the code side; `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out |
+| Feature, price or cost rule, page, setting | the docs home (`docs-site/index.md`) when it is a headline feature; the matching page in `docs-site/` (`dashboard/<page>.md`, one per dashboard page; `how-it-works/*.md` for the rules behind it, such as `costs.md` or `trips-and-charges.md`; `integrations/evcc.md`) and `docs/DASHBOARD.md` for the code side; `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out |
 | MQTT / Home Assistant entity or topic | `docs-site/integrations/home-assistant.md` |
 | Webhook event or payload | `docs-site/integrations/webhooks.md` |
 | Env var, port, data path, image name | `docs-site/running/configuration.md`, `docs-site/getting-started/install.md`, `docs-site/install/unraid.md`, `unraid/`, `docker-compose.yml`, `ca_profile.xml`; `README.md` for the image name and the quick start (see Docs in sync) |
@@ -75,7 +75,7 @@ answer, but look.
 | JSON endpoint or command | `docs-site/integrations/json-api.md` |
 | A new symptom, error message or common mistake | `docs-site/help/troubleshooting.md`, `docs-site/help/pitfalls.md` or `docs-site/help/faq.md` |
 | A docs page added, moved or removed | `docs-site/.vitepress/config.mts` (nav and sidebar); a moved page keeps its old address as a redirect in `docs-site/public/` |
-| Developer workflow: a command, gate, hook, script, agent or CI job | `README.md` "Development", `AGENTS.md` "Commands" and "Commits" (including the check counts such as "53 source files"), `docs/DASHBOARD.md` for frontend helpers and shell contract |
+| Developer workflow: a command, gate, hook, script, agent or CI job | `CONTRIBUTING.md`, `AGENTS.md` "Commands" and "Commits" (including the check counts such as "53 source files"), `docs/DASHBOARD.md` for frontend helpers and shell contract |
 | Someone other than the maintainer contributed (code, translation, fix, docs) | `docs-site/about/thanks.md`: one row per person with what they contributed, name from `git shortlog -sne` unless they ask otherwise; extend the row when they contribute again. Bots and tool accounts are not listed. Buy Me a Coffee supporters are added there only with their OK. |
 
 Text check (Anti-Slop): every text you write or change, in the docs site, README or app copy, is checked
@@ -136,7 +136,7 @@ site change. The release workflow still publishes GitHub's generated notes for t
 - **Routes.** One table, `PAGES` in `static/app.js`: a page is one entry plus `static/pages/<name>.js`. Sidebar, router,
   nav highlight and preloading all derive from it, so never add a second list.
 - **Docs in sync.** `docs-site/running/configuration.md` for env vars, `docs-site/getting-started/first-run-setup.md` and
-  `docs-site/running/security.md` for setup and security; the README keeps only the feature table, a quick start and
+  `docs-site/running/security.md` for setup and security; the README keeps only a pitch, a quick start and
   links to the docs site; `docs-site/integrations/home-assistant.md` for entities and
   topics; `docs-site/integrations/evcc.md` for what Mate takes from evcc (endpoints, matching, pricing);
   `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out; `docs-site/install/unraid.md` plus
