@@ -21,6 +21,7 @@ export default withMermaid(
       // pages are written.
       nav: [
         { text: 'How it works', link: '/how-it-works/official-api' },
+        { text: 'Dashboard', link: '/dashboard/overview' },
         { text: 'Integrations', link: '/integrations/home-assistant' },
         { text: 'Project page', link: SITE },
       ],
@@ -48,9 +49,21 @@ export default withMermaid(
         },
         {
           text: 'Using the dashboard',
+          // Same order as the dashboard's own sidebar (PAGES in skoda_mate/static/app.js).
           items: [
+            { text: 'Overview', link: '/dashboard/overview' },
+            { text: 'Trips', link: '/dashboard/trips' },
+            { text: 'Charges', link: '/dashboard/charges' },
+            { text: 'Prices', link: '/dashboard/prices' },
+            { text: 'Battery', link: '/dashboard/battery' },
+            { text: 'Fuel', link: '/dashboard/fuel' },
+            { text: 'Control', link: '/dashboard/control' },
             { text: 'Statistics', link: '/dashboard/statistics' },
+            { text: 'Map', link: '/dashboard/map' },
+            { text: 'Places', link: '/how-it-works/places' },
             { text: 'Activity', link: '/dashboard/activity' },
+            { text: 'Settings', link: '/dashboard/settings' },
+            { text: 'System', link: '/dashboard/system' },
           ],
         },
         {
