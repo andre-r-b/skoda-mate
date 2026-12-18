@@ -21,7 +21,7 @@ Everything is set up in the dashboard: **Settings → MQTT → Home Assistant**.
 2. Search for **Mosquitto broker**, open it, press **Install**
 3. Press **Start** and switch on **Start on boot**
 
-**Home Assistant in Docker or Core** — run your own Mosquitto. A minimal `docker-compose.yml`:
+**Home Assistant in Docker or Core**: run your own Mosquitto. A minimal `docker-compose.yml`:
 
 ```yaml
 services:
@@ -130,47 +130,45 @@ Add them to a dashboard: *Overview → pencil icon → Add card → Tile / Entit
 Parked loss, capacity, range and quality are recalculated at most every 15 minutes, and at once when something happens
 (a trip or charge ends, the cable is plugged in, ...).
 
-Mate reads the cached vehicle profile before announcing anything. A diesel gets fuel entities and no battery, charging or
-charge-history entities; a BEV gets the charging and battery entities and no fuel entities; a PHEV gets both. When the
-profile is still unknown Mate keeps every entity rather than hide one the car may have. If the profile changes, Mate
-re-announces the car and removes the entities it no longer has.
+Mate reads the cached vehicle profile before announcing anything:
+
+- A diesel gets fuel entities, and no battery, charging or charge-history entities.
+- A BEV gets charging and battery entities, and no fuel entities.
+- A PHEV gets both.
+- While the profile is unknown, Mate keeps every entity rather than hide one the car may have.
+
+If the profile changes, Mate re-announces the car and removes the entities it no longer has.
 
 **Binary sensors**: Charging, Plug connected, Plug locked (charge-capable cars); Doors open, Windows open, Trunk open,
 Bonnet open, Lights, Driving, Climate running, Unlocked, Probably asleep. The lock state is **read-only** because the Škoda API cannot lock or unlock the car.
 
 **Probably asleep** (`asleep`) is Mate's own, not the car's: on when the car's last report shows charging, climate or
 driving but is more than 30 minutes old. A car that falls asleep right after a charge keeps "charging, 3 kW" at Škoda
-until it wakes up, and every value above stays as the car reported it. So an automation or an energy sensor built on
-*Charging* or *Charging power* should also check that *Probably asleep* is off; *Last update from car* says how old
-the report is. It is the same rule as the "Probably asleep" in the dashboard header.
+until it wakes up. So an automation or energy sensor built on *Charging* or *Charging power* should also check that
+*Probably asleep* is off; *Last update from car* says how old the report is. It is the same rule as the dashboard
+header.
 
 **Position**: a *device tracker*, so the car appears on the Home Assistant map.
 
-**Controls** (opt-in): only when **Allow commands from Home Assistant** is ticked, Mate adds buttons *Start/Stop charging*
-(charge-capable cars only), *Start/Stop climate*, *Start/Stop ventilation*, *Stop auxiliary heater*, and a **Charge limit**
-slider (50–100 %, steps of 10, charge-capable cars only),
-and listens for them on `<prefix>/<VIN>/cmd/<name>`. With the box unticked (the default) Mate ignores every command message and
-removes these entities from Home Assistant again.
+**Controls** (opt-in): with **Allow commands from Home Assistant** ticked, Mate adds the buttons *Start/Stop charging*
+(charge-capable cars), *Start/Stop climate*, *Start/Stop ventilation* and *Stop auxiliary heater*, plus a **Charge limit**
+slider (50–100 %, steps of 10, charge-capable cars). It listens on `<prefix>/<VIN>/cmd/<name>`. With the box unticked
+(the default) Mate ignores every command message and removes these entities again.
 
-- **Anyone who can publish to your broker can then control these functions.** Restrict the broker with ACLs (only Home Assistant
-  may publish to `skoda_mate/+/cmd/#`; Mate's own user needs to read that and to publish to `skoda_mate/#` and `homeassistant/#`),
-  and use TLS whenever the broker is reachable from outside your own network.
-- **The auxiliary heater cannot be started over MQTT**: starting it uses your S-PIN. Use Mate's **Control** page for that.
-- Each press is one Škoda request, taken from the same budget as the Control page. Škoda limits the requests per hour per
-  car, so Mate accepts **at most one MQTT command per car every 30 seconds** and drops (and logs) the rest. Avoid automations
-  that press buttons in a loop.
-- **Publish commands without `retain`.** The broker sends a retained message again to every new subscriber, so it would come
-  back on each restart and reconnect. Mate ignores (and logs) retained command messages; the buttons and the slider never
-  retain.
-- **Removing a car** in Setup also removes its entities from Home Assistant and stops taking commands for it.
-- **What became of a press**: the sensor **Last command** shows e.g. `start_charging: sent`. The possible results are:
-  - `sent`: Škoda took the command.
-  - `failed`: Škoda or the car refused it.
-  - `rejected`: Mate did not send it, for example because the car does not support it, the value is out of range or the request budget is used up.
-  - `dropped`: it came too soon after the previous command.
-
-  The reason is in the sensor's `error` attribute. Mate publishes it retained on `<prefix>/<VIN>/cmd_result` as JSON
-  `{"command", "status", "ok", "error", "at"}`. Failed and rejected commands also appear in Mate's command log and events.
+- **Anyone who can publish to your broker can then control these functions.** Restrict the broker with ACLs (only Home
+  Assistant may publish to `skoda_mate/+/cmd/#`; Mate's user reads that and publishes to `skoda_mate/#` and
+  `homeassistant/#`), and use TLS whenever the broker is reachable from outside your network.
+- **The auxiliary heater cannot be started over MQTT**: it needs your S-PIN. Use Mate's **Control** page.
+- **Each press is one Škoda request**, from the same budget as the Control page. Mate accepts **at most one MQTT command
+  per car every 30 seconds** and drops (and logs) the rest. Avoid automations that press buttons in a loop.
+- **Publish commands without `retain`.** A retained message would come back on every restart. Mate ignores (and logs)
+  retained commands; its own buttons and slider never retain.
+- **Removing a car** in Setup also removes its entities and stops taking commands for it.
+- **What became of a press:** the sensor **Last command** shows e.g. `start_charging: sent`. Results: `sent` (Škoda took
+  it), `failed` (Škoda or the car refused it), `rejected` (Mate did not send it: unsupported, out of range, or the budget
+  is used up) and `dropped` (too soon after the previous command). The reason is in the sensor's `error` attribute. Mate
+  publishes it retained on `<prefix>/<VIN>/cmd_result` as JSON `{"command", "status", "ok", "error", "at"}`. Failed and
+  rejected commands also appear in the command log and events.
 
 If the car does not support a function (for example no ventilation), pressing its button reports `rejected` with the
 reason. Mate shows what your car supports on the **Capabilities** page.
@@ -307,11 +305,14 @@ mosquitto_sub -h 192.168.1.10 -u skoda_mate -P '<password>' -t 'skoda_mate/#' -v
 
 ## Switching it off, security
 
-- Untick **Enabled** and save: Mate publishes *offline*, closes the connection and stops sending. The device stays in Home Assistant until you delete it there.
-- Use a dedicated MQTT user for Mate, and a long password. The position and charging data of your car pass through the broker; keep it inside your network or use TLS.
-- Leave **Allow commands from Home Assistant** off unless you need it. When it is on, protect the command topics with broker ACLs (see *Controls*).
-  Installs set up with environment variables never accept commands; tick the box in the dashboard if you want them.
-- Environment variables (`MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASSWORD`, `MQTT_PREFIX`) still work for installs that already use them. As soon as you save settings in the dashboard they replace them.
+- Untick **Enabled** and save: Mate publishes *offline*, closes the connection and stops sending. The device stays in
+  Home Assistant until you delete it there.
+- Use a dedicated MQTT user and a long password. Position and charging data pass through the broker: keep it inside
+  your network or use TLS.
+- Leave **Allow commands from Home Assistant** off unless you need it, and protect the command topics with ACLs (see
+  *Controls*). Installs set up with environment variables never accept commands until you tick the box.
+- The environment variables (`MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASSWORD`, `MQTT_PREFIX`) still work for
+  existing installs, until you save settings in the dashboard.
 
 ## Trying it without Home Assistant
 
