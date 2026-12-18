@@ -8,20 +8,16 @@ Docker host, and neither replaces the other. Two files in `unraid/` do the Unrai
 - `unraid/skoda-mate.xml`: an **Unraid template**: the app's entry for Community Applications, installed straight
 from the Apps tab ([skoda-mate](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj)).
 
-The repository root carries `ca_profile.xml` (the repository profile CA shows next to the app) and the AGPL-3.0
-`LICENSE`; together with the template they are what the Community Applications submission scans ([section 8](#8-community-applications-submission)).
+Unraid has no built-in Docker Compose support ([Docker overview](https://docs.unraid.net/unraid-os/using-unraid-to/run-docker-containers/overview/)),
+so the template is the native route; Compose Manager is a community plugin from the Apps tab.
 
-Unraid itself has no built-in Docker Compose support ([Docker overview](https://docs.unraid.net/unraid-os/using-unraid-to/run-docker-containers/overview/)),
-so the template is the native route and Compose Manager is a community plugin from the Apps tab.
+The image is on Docker Hub as [`steffenr/skoda-mate`](https://hub.docker.com/r/steffenr/skoda-mate) for `linux/amd64`
+and `linux/arm64`. Both files **pull it; nothing is built on the server**. The rest happens in the browser, as in the
+[Docker setup](/getting-started/first-run-setup): the setup form asks for the dashboard login and the Škoda API key, and
+no secret goes into a template field.
 
-The image is published on Docker Hub as [`steffenr/skoda-mate`](https://hub.docker.com/r/steffenr/skoda-mate) for
-`linux/amd64` and `linux/arm64`, so both files **pull it and nothing is built on the server**. Everything after that
-happens in the browser, exactly like the [Docker setup](/getting-started/first-run-setup): the setup form asks for the
-dashboard login and the Škoda API key, and no secret goes into a template field.
-
-Škoda Mate is **listed in Community Applications**
-([skoda-mate](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj)): search the Apps tab and install (step 2). The
-*private*-folder route below is only for testing a template change before the next submission update.
+Škoda Mate is **listed in Community Applications** ([skoda-mate](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj)):
+search the Apps tab and install (step 2). The *private* route below is only for testing a template change.
 
 ## 1. The image
 
@@ -96,18 +92,18 @@ Proxy target: scheme `http`, host = the Unraid IP (or the container name, if the
 
 ## 5. Data, backup and privacy
 
-- Everything lives in the data path (`/data` in the container), by default `/mnt/user/appdata/skoda-mate`: SQLite
-  database, `secret.key` (encrypts the Škoda API key and S-PIN) and, before the setup is done, `setup-code.txt`.
-- **Keep it private.** Do not export this folder over SMB/NFS to other household users or devices, and keep it out of
-  widely readable backups: whoever reads it can decrypt the Škoda API key. Mate creates the folder mode 0700 for uid
-  10001, so a normal Unraid user cannot open it through a share; root and the file manager still can.
-- **Keep it on the cache.** The `appdata` share is `Prefer` by default; `Cache-only` avoids a mover shuffle and SQLite
-  writes on a spinning-down array. With no array started, `/mnt/user/...` paths do not exist, so the container waits.
+- Everything lives in the data path (`/data` in the container), by default `/mnt/user/appdata/skoda-mate`: the SQLite
+  database, `secret.key` (encrypts the Škoda API key and S-PIN) and, before setup is done, `setup-code.txt`.
+- **Keep it private.** Do not export the folder over SMB/NFS or put it in widely readable backups: whoever reads it can
+  decrypt the Škoda API key. Mate creates it mode 0700 for uid 10001, so a normal Unraid user cannot open it through a
+  share; root and the file manager still can.
+- **Keep it on the cache.** `appdata` is `Prefer` by default; `Cache-only` avoids a mover shuffle and SQLite writes on a
+  spinning-down array. With no array started, `/mnt/user/...` does not exist, so the container waits.
 - **Back up** by stopping the container and copying the folder, or let the *Appdata Backup* plugin do it while the
   container is stopped. An update never touches existing backups; the database schema is migrated on start.
-- **No PUID/PGID.** Mate always runs as uid 10001 (not as `nobody`); the entrypoint takes ownership of the data path on
-  start. Where `chown` is refused (mounted NFS, unusual ZFS setups), run `chown -R 10001:10001
-  /mnt/user/appdata/skoda-mate` once as root. Commands inside the container need `-u 10001`
+- **No PUID/PGID.** Mate always runs as uid 10001 (not `nobody`), and the entrypoint takes ownership of the data path.
+  Where `chown` is refused (mounted NFS, unusual ZFS), run `chown -R 10001:10001 /mnt/user/appdata/skoda-mate` once as
+  root. Run commands in the container with `-u 10001`
   (`docker exec -u 10001 skoda-mate python -m skoda_mate reset-password`), so no root-owned files land in the folder.
 - Data on an *Unassigned Device*? Use access mode **Read/Write Slave** for that mapping, as Unraid's
   [container docs](https://docs.unraid.net/unraid-os/using-unraid-to/run-docker-containers/managing-and-customizing-containers/)
@@ -127,23 +123,21 @@ again afterwards.
 
 ## 8. Community Applications submission
 
-The listing is live: [skoda-mate on ca.unraid.net](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj). CA still reads
-the repository itself, not an upload: it must stay public and active, carry an OSI-approved `LICENSE` at the
-root, a `ca_profile.xml` with a non-empty `<Profile>`, and at least one template XML with `<Repository>` (Docker) or
-`<PluginURL>` (plugin). All three are in place; the template is `unraid/skoda-mate.xml`; changes to it go through the
-submission flow again, so this section is also the maintenance recipe.
+The listing is live: [skoda-mate on ca.unraid.net](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj). CA reads the
+repository, not an upload. It must stay public and active and have an OSI-approved `LICENSE`, a `ca_profile.xml` with
+a non-empty `<Profile>`, and a template XML with `<Repository>` (Docker) or `<PluginURL>` (plugin). All are in place;
+the template is `unraid/skoda-mate.xml`. Changes to it go through the submission flow again, so this section is also
+the maintenance recipe.
 
-- **Validate and scan** in the submission flow at [ca.unraid.net/submit/new](https://ca.unraid.net/submit/new) after
-every meaningful XML change, before pushing a release. The scan is what flags a broken `<TemplateURL>`, a dead icon or
-screenshot URL, or a missing tag.
-- **Fields the scan reads.** `<Name>`, `<Repository>`, `<Registry>`, `<Network>`, `<WebUI>`, `<Overview>`,
-`<Category>`, `<Support>`, `<Project>`, `<TemplateURL>`, `<ReadMe>`, `<Icon>`, `<Screenshot>`, `<License>`,
-`<Requires>` and one `<Config>` per port, path and variable. CA only rewrites `DateInstalled` and the saved values on
-install; everything else is the file in this repository.
+- **Validate and scan** at [ca.unraid.net/submit/new](https://ca.unraid.net/submit/new) after every meaningful XML change,
+  before a release. The scan flags a broken `<TemplateURL>`, a dead icon or screenshot URL, or a missing tag.
+- **Fields the scan reads:** `<Name>`, `<Repository>`, `<Registry>`, `<Network>`, `<WebUI>`, `<Overview>`, `<Category>`,
+  `<Support>`, `<Project>`, `<TemplateURL>`, `<ReadMe>`, `<Icon>`, `<Screenshot>`, `<License>`, `<Requires>` and one
+  `<Config>` per port, path and variable. CA rewrites only `DateInstalled` and the saved values on install.
 - **The icon and screenshots are hot-linked** from `raw.githubusercontent.com` on the `main` branch, so renaming
 `skoda_mate/static/icon.svg` or a file in `docs/screenshots/` breaks the listing.
-- **No Compose source package.** CA can package a repository as an immutable Compose archive (`<AppTemplateType>` plus a
-pinned `<ComposeSourceCommit>`), but that SHA would have to be bumped for every release. The Docker template covers the
-Apps tab, and `unraid/docker-compose.yml` covers Compose Manager for anyone who prefers it.
+- **No Compose source package.** CA can package a repository as a Compose archive with a pinned `<ComposeSourceCommit>`,
+  but that SHA would need a bump for every release. The Docker template covers the Apps tab, and
+  `unraid/docker-compose.yml` covers Compose Manager.
 - **Nothing secret in the template.** The dashboard login, the API key and the S-PIN are asked by the setup form and
 stored in `/data`; the template carries only the port, the data path and the optional variables.
