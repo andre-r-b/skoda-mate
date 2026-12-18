@@ -33,12 +33,12 @@ on the setup page.
 
 ## A reverse proxy without the right forwarded IPs
 
-**Symptom:** everybody is throttled together after a few wrong passwords, or the setup code is asked for (or not) when
-you expect the opposite.
+**Symptom:** everybody is throttled together after a few wrong passwords.
 
 Behind a reverse proxy, Mate sees the proxy's address unless uvicorn trusts its headers. Start it with
-`--proxy-headers --forwarded-allow-ips=<proxy ip>`. Never use `--forwarded-allow-ips='*'`: anyone could then claim any
-address, including a private one that skips the setup code.
+`--proxy-headers --forwarded-allow-ips=<proxy network>`. Never use `--forwarded-allow-ips='*'`: anyone could then claim
+any address and slip past the per-address limit. How to set it in Docker, with Caddy or nginx examples:
+[Reverse proxy](/running/reverse-proxy).
 
 ## `data/` that others can read
 
@@ -53,6 +53,7 @@ share other household users can open, and keep backups private.
 
 The database alone cannot be decrypted. Back up the whole `data/` folder with Mate stopped, or the database backup from
 Settings together with `secret.key`. Without it, enter the key and passwords again; trips and charges are unaffected.
+See [Backup and update](/running/backup-and-update).
 
 ## Waking the car too often
 

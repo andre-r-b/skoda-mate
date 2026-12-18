@@ -16,7 +16,7 @@ so the template is the native route and Compose Manager is a community plugin fr
 
 The image is published on Docker Hub as [`steffenr/skoda-mate`](https://hub.docker.com/r/steffenr/skoda-mate) for
 `linux/amd64` and `linux/arm64`, so both files **pull it and nothing is built on the server**. Everything after that
-happens in the browser, exactly like the Docker setup in the [README](https://github.com/steffenr/skoda-mate/blob/main/README.md): the setup form asks for the
+happens in the browser, exactly like the [Docker setup](/getting-started/first-run-setup): the setup form asks for the
 dashboard login and the Škoda API key, and no secret goes into a template field.
 
 Škoda Mate is **listed in Community Applications**

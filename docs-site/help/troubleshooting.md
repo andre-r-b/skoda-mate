@@ -27,7 +27,7 @@ Find the symptom, then the section for the area it belongs to. Most answers poin
   the log and written to `data/setup-code.txt` (deleted once the login exists), or it is your own `SETUP_CODE`. From
   this machine or a private address (192.168.x.x, 10.x.x.x and the like) no code is needed.
 - **Behind a reverse proxy**, Mate sees the proxy's address unless uvicorn trusts it:
-  `--proxy-headers --forwarded-allow-ips=<proxy ip>`. Never `'*'`. See [Pitfalls](/help/pitfalls#a-reverse-proxy-without-the-right-forwarded-ips).
+  `--proxy-headers --forwarded-allow-ips=<proxy network>`. Never `'*'`. See [Reverse proxy](/running/reverse-proxy).
 - **Forgot the password**: `python -m skoda_mate reset-password` in the container; see the [FAQ](/help/faq#i-forgot-the-dashboard-password-what-now).
 - **Signed out everywhere**: signing out, or changing the password, signs out every browser. That is on purpose.
 - **"Could not read the stored key"**: `secret.key` in the data folder changed or is missing, so the stored key cannot
