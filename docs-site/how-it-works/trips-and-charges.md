@@ -110,8 +110,7 @@ time and counts each report once:
 - Hours of silence between two real "charging" reports, while Mate kept asking, make **two charges**. That is what an
   energy manager does when it pauses at sunset and resumes the next morning.
 
-Databases from before these rules were repaired once on upgrade; the data-quality card can replay one car's charges on
-request.
+Charges recorded before these rules existed were replayed over the stored readings once, on upgrade.
 
 ### Inferred charges
 

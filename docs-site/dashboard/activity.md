@@ -90,7 +90,7 @@ The card runs a fixed list of checks over the last 30 days and says how many fin
 |---|---|---|
 | Trips never ended (open for over 24 h) | Important | Close open trips |
 | Charges never ended (open for over 24 h) | Important | Close open charges |
-| Duplicate trips (same start and distance, a different end) | Important | Merge duplicates |
+| Duplicate trips (same start and distance, a different end) | Important | Merge duplicate trips |
 | Reading gaps, odometer jumps | Important | none |
 | Estimated charge ends, inferred charges, approximate trips, API errors (24 h), missing data sections | Info | none |
 

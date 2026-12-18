@@ -24,5 +24,5 @@ visits. A long history shows the newest entries per layer first; **Show all** lo
 - **Show on map** in the list centres the map on an entry; **Open place** opens a named place's page.
 - **Show everything** fits the map to all layers again.
 
-Map tiles come from OpenStreetMap's tile servers. Your browser asks them for the tiles of the area on screen, so they
-see which area you look at, but Mate sends them nothing.
+Map tiles come from OpenStreetMap's tile servers, and the map library (Leaflet) from cdnjs. Your browser asks
+OpenStreetMap for the tiles of the area on screen, so it sees which area you look at, but Mate sends it nothing.
