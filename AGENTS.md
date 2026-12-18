@@ -79,6 +79,15 @@ answer, but look.
 | Someone other than the maintainer contributed (code, translation, fix, docs) | `docs-site/about/thanks.md`: one row per person with what they contributed, name from `git shortlog -sne` unless they ask otherwise; extend the row when they contribute again. Bots and tool accounts are not listed. Buy Me a Coffee supporters are added there only with their OK. |
 | Anything a visitor of the landing page would want to know | `site/index.html` plus **all 15** `site/i18n/*.json` files |
 
+Text check (Anti-Slop): every text you write or change, in the docs site, README, landing page or app copy, is checked
+against the copywriting rules of <https://github.com/miqdadbadjuber/Anti-Slop> (`skills/antislop-copywriting/SKILL.md`)
+before it is committed. Check the whole page you touched, not only the new lines, and fix what you find in the same
+change. Look for: empty vocabulary (unlock, seamless, robust, journey), significance inflation, claims without
+evidence, filler openers and closers ("Let's dive in", "I hope this helps"), em dashes, mic-drop closers, "not just X,
+but Y" turns, reflexive hedging and intensifiers (really, very, simply), and invented facts. Do not sterilize: keep
+plain, specific sentences with a voice. A quick scan: `grep -n -i -E "—|seamless|unlock|robust|simply|really"` over the
+changed files.
+
 Site rules:
 
 - The landing page is static HTML in `site/`; the English text lives twice, as the fallback in `site/index.html` and as
