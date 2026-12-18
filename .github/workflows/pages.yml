@@ -1,8 +1,12 @@
 name: Deploy site to Pages
+
+# Publishes the landing page (site/) as the Pages root and builds the VitePress docs (docs-site/) into its docs/
+# folder, so they are served at /skoda-mate/docs/. The hand-written pages already in site/docs/ stay until their
+# guides have moved into docs-site/.
 on:
   push:
     branches: [main]
-    paths: ['site/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'docs-site/**', '.nvmrc', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +23,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+      - name: Build docs
+        working-directory: docs-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Merge docs into the site
+        run: cp -R docs-site/.vitepress/dist/. site/docs/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
