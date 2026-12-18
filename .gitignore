@@ -13,3 +13,7 @@ build/
 # Version stamp written by the Docker build (see Dockerfile); never part of the source.
 skoda_mate/BUILD_VERSION
 .coverage
+
+# VitePress build output and cache (docs-site/, built into the Pages artifact by pages.yml)
+/docs-site/.vitepress/dist
+/docs-site/.vitepress/cache
