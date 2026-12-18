@@ -4,7 +4,7 @@
 #   scripts/check_docs_coverage.sh [BASE_REF]    (default: the latest tag)
 #
 # Fails (exit 1) when
-#   - there are feat/fix commits but README.md and docs/ did not change at all, or
+#   - there are feat/fix commits but README.md, docs/ and docs-site/ did not change at all, or
 #   - some but not all of site/i18n/*.json changed (a card must exist in every language).
 # Warns (exit 0) when feat commits exist but site/ did not change; a feature may not belong on the
 # landing page, but someone should have decided that.
@@ -29,8 +29,8 @@ echo
 
 status=0
 
-if ! echo "$changed" | grep -qE '^(README\.md|docs/)'; then
-  echo "FAIL: README.md and docs/ are unchanged since $base."
+if ! echo "$changed" | grep -qE '^(README\.md|docs/|docs-site/)'; then
+  echo "FAIL: README.md, docs/ and docs-site/ are unchanged since $base."
   status=1
 fi
 

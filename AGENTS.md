@@ -7,8 +7,8 @@
 
 - Any dashboard page or `static/lib/` code: [docs/DASHBOARD.md](docs/DASHBOARD.md) (shell contract, helpers, data facts).
 - Anything visual (colour, type, spacing, components, motion, copy): [DESIGN.md](DESIGN.md).
-- MQTT / Home Assistant: [docs/HOME-ASSISTANT.md](docs/HOME-ASSISTANT.md).
-- evcc (solar vs grid charging, optional module): [docs/EVCC.md](docs/EVCC.md).
+- MQTT / Home Assistant: [docs-site/integrations/home-assistant.md](docs-site/integrations/home-assistant.md).
+- evcc (solar vs grid charging, optional module): [docs-site/integrations/evcc.md](docs-site/integrations/evcc.md).
 - Why the API shapes everything: `docs/superpowers/specs/2026-11-23-official-api-rewrite.md`.
 
 ## Commands
@@ -67,10 +67,11 @@ answer, but look.
 
 | What changed | Update |
 |---|---|
-| Feature, price or cost rule, page, setting | `README.md` feature table and the section that explains it; the matching file in `docs/` (`DASHBOARD.md`, `EVCC.md`, `PLACES.md`, `INSIGHTS.md`); `docs/FEATURE-PARITY.md` when a feature lands or is ruled out |
-| MQTT / Home Assistant entity or topic | `docs/HOME-ASSISTANT.md` **and** `site/docs/home-assistant.html` (hand-written HTML, keep it identical in meaning) |
-| Webhook event or payload | `docs/WEBHOOKS.md` **and** `site/docs/webhooks.html` |
-| Env var, port, data path, image name | `README.md`, `docs/UNRAID.md`, `unraid/`, `docker-compose.yml`, `ca_profile.xml` (see Docs in sync) |
+| Feature, price or cost rule, page, setting | `README.md` feature table and the section that explains it; the matching page in `docs-site/` (`how-it-works/places.md`, `dashboard/statistics.md`, `dashboard/activity.md`, `integrations/evcc.md`) and `docs/DASHBOARD.md` for the code side; `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out |
+| MQTT / Home Assistant entity or topic | `docs-site/integrations/home-assistant.md` |
+| Webhook event or payload | `docs-site/integrations/webhooks.md` |
+| Env var, port, data path, image name | `README.md`, `docs-site/install/unraid.md`, `unraid/`, `docker-compose.yml`, `ca_profile.xml` (see Docs in sync) |
+| A docs page added, moved or removed | `docs-site/.vitepress/config.mts` (nav and sidebar); a moved page keeps its old address as a redirect in `docs-site/public/` |
 | Developer workflow: a command, gate, hook, script, agent or CI job | `README.md` "Development", `AGENTS.md` "Commands" and "Commits" (including the check counts such as "53 source files"), `docs/DASHBOARD.md` for frontend helpers and shell contract |
 | Anything a visitor of the landing page would want to know | `site/index.html` plus **all 15** `site/i18n/*.json` files |
 
@@ -79,15 +80,19 @@ Site rules:
 - The landing page is static HTML in `site/`; the English text lives twice, as the fallback in `site/index.html` and as
   `en.json`. Change both, with the same words. Texts are keyed (`data-i18n="c4_p"`); a new card needs a new key in every
   language file, never an English string left in another language's file.
-- Keep each card to one or two sentences; detail belongs in `docs/`, not on the landing page.
+- Keep each card to one or two sentences; detail belongs in the docs site (`docs-site/`), not on the landing page.
+- The docs site is English only, Markdown built by VitePress into `/docs/` of the same Pages site. Link between its
+  pages with site paths (`/integrations/webhooks#events`); from README and `docs/` link to the published page
+  (`https://steffenr.github.io/skoda-mate/docs/…`). `docs/` keeps what is for developers and agents.
 - Edit the JSON with a script that round-trips the file (`json.dumps(d, ensure_ascii=False, indent=1)` plus the trailing
   newline) so the diff shows only the changed keys. Translate in the voice of the existing text (de/fi/sv etc. use the
   same terms as the app, see `scripts/i18n_terms.md`).
-- Pages deploys from `main` when `site/**` changes (`.github/workflows/pages.yml`); nothing to run by hand.
+- Pages deploys from `main` when `site/**` or `docs-site/**` changes (`.github/workflows/pages.yml`); nothing to run by
+  hand.
 
 Tools: the `docs-site-updater` subagent (`.claude/agents/`) does the walk above for everything since the last tag; run it
 before a release or when a feature branch is finished. `scripts/check_docs_coverage.sh [tag]` is the gate: it fails when
-feat/fix commits left README and `docs/` untouched, or when only some `site/i18n` files changed. It reads commits, so
+feat/fix commits left README, `docs/` and `docs-site/` untouched, or when only some `site/i18n` files changed. It reads commits, so
 commit the docs first.
 
 Changelog: `CHANGELOG.md` is generated, never edited by hand. `scripts/changelog.sh > CHANGELOG.md` lists every release
@@ -125,11 +130,12 @@ site change. The release workflow still publishes GitHub's generated notes for t
   (they render before the session and the language setting exist).
 - **Routes.** One table, `PAGES` in `static/app.js`: a page is one entry plus `static/pages/<name>.js`. Sidebar, router,
   nav highlight and preloading all derive from it, so never add a second list.
-- **Docs in sync.** README for env vars, setup and security; `docs/HOME-ASSISTANT.md` for entities and topics;
-  `docs/EVCC.md` for what Mate takes from evcc (endpoints, matching, pricing);
-  `docs/FEATURE-PARITY.md` when a feature lands or is ruled out; `docs/UNRAID.md` plus `unraid/` when the port, the data
-  path or an environment variable changes (template and compose file mirror the image). The published image name
-  (`steffenr/skoda-mate`) and its tags live in README, `docker-compose.yml`, `unraid/` and `docs/UNRAID.md`; change them
+- **Docs in sync.** README for env vars, setup and security; `docs-site/integrations/home-assistant.md` for entities and
+  topics; `docs-site/integrations/evcc.md` for what Mate takes from evcc (endpoints, matching, pricing);
+  `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out; `docs-site/install/unraid.md` plus
+  `unraid/` when the port, the data path or an environment variable changes (template and compose file mirror the
+  image). The published image name (`steffenr/skoda-mate`) and its tags live in README, `docker-compose.yml`, `unraid/`
+  and `docs-site/install/unraid.md`; change them
   everywhere at once. `ca_profile.xml` in the repository root is required by the Community Applications submission (it
   needs a non-empty `<Profile>`); keep its profile text, icon and links in sync with `unraid/skoda-mate.xml` and the
   README, and re-run the validate/scan step at <https://ca.unraid.net/submit/new> after template changes.

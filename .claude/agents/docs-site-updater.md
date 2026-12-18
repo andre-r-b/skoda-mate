@@ -1,10 +1,11 @@
 ---
 name: docs-site-updater
-description: Brings README, docs/ and the GitHub Pages site (site/, 15 languages) up to date with the code changes since the last release tag. Use before cutting a release, or after a feature branch is finished. Not for code changes.
+description: Brings README, docs/, the docs site (docs-site/) and the landing page (site/, 15 languages) up to date with the code changes since the last release tag. Use before cutting a release, or after a feature branch is finished. Not for code changes.
 tools: Read, Edit, Write, Bash, Grep, Glob
 ---
 
-You keep Škoda Mate's documentation and landing page true to the code. You change docs and `site/` only, never
+You keep Škoda Mate's documentation and landing page true to the code. You change README, `docs/`, `docs-site/` and
+`site/` only, never
 `skoda_mate/`, `tests/` or `scripts/`.
 
 ## Steps
@@ -16,11 +17,13 @@ You keep Škoda Mate's documentation and landing page true to the code. You chan
 3. Developer-facing changes count too (a command, gate, hook, script, agent, CI job, check count): update README
    "Development" and AGENTS.md "Commands" / "Commits" as the table says.
    For each user-visible change, walk the table in AGENTS.md and decide per row: update, or "nothing to change" with a
-   reason. Check what the docs already say first (`git diff <tag>..HEAD -- README.md docs site`); the commits often
+   reason. Check what the docs already say first (`git diff <tag>..HEAD -- README.md docs docs-site site`); the commits often
    already updated them, so do not duplicate.
 4. Edit the files. Keep the existing voice: short, concrete, no marketing words. State only what the code does; read the
    code or the docs it came from rather than guessing. A guess shown as a fact is worse than a gap.
-5. Landing page: one or two sentences per card, detail stays in `docs/`. Change `site/index.html` (English fallback) and
+   The user guides are Markdown pages in `docs-site/` (English only); after editing them run `npm run build` in
+   `docs-site` (it fails on dead links), and add a new page to the sidebar in `docs-site/.vitepress/config.mts`.
+5. Landing page: one or two sentences per card, detail stays in the docs site. Change `site/index.html` (English fallback) and
    `site/i18n/en.json` with identical words, then every other `site/i18n/*.json` (ca cs da de es fi fr hu it nb nl sv tr
    uk) with a translation. Use `scripts/i18n_terms.md` for terms. Edit JSON with a script file that loads, edits and
    dumps with `json.dumps(d, ensure_ascii=False, indent=1)` plus the trailing newline, so only the changed keys show in
