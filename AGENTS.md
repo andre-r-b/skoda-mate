@@ -76,6 +76,7 @@ answer, but look.
 | A new symptom, error message or common mistake | `docs-site/help/troubleshooting.md`, `docs-site/help/pitfalls.md` or `docs-site/help/faq.md` |
 | A docs page added, moved or removed | `docs-site/.vitepress/config.mts` (nav and sidebar); a moved page keeps its old address as a redirect in `docs-site/public/` |
 | Developer workflow: a command, gate, hook, script, agent or CI job | `README.md` "Development", `AGENTS.md` "Commands" and "Commits" (including the check counts such as "53 source files"), `docs/DASHBOARD.md` for frontend helpers and shell contract |
+| Someone other than the maintainer contributed (code, translation, fix, docs) | `docs-site/about/thanks.md`: one row per person with what they contributed, name from `git shortlog -sne` unless they ask otherwise; extend the row when they contribute again. Bots and tool accounts are not listed. Buy Me a Coffee supporters are added there only with their OK. |
 | Anything a visitor of the landing page would want to know | `site/index.html` plus **all 15** `site/i18n/*.json` files |
 
 Site rules:

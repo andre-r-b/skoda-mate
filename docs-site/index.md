@@ -12,23 +12,45 @@ hero:
       text: Install it
       link: /getting-started/install
     - theme: alt
-      text: Project page
-      link: https://steffenr.github.io/skoda-mate/
+      text: GitHub
+      link: https://github.com/steffenr/skoda-mate
 features:
   - title: Trips and charges
     details: Mate turns the car's live readings into trips and charging sessions, with energy, consumption and cost. Estimates are marked as estimates.
     link: /how-it-works/trips-and-charges
-  - title: What it really cost
+  - title: What it cost
     details: Your home, public and fuel prices with their history, cheaper night rates, per-place prices and, with evcc, the solar share of every home charge.
     link: /how-it-works/costs
   - title: Only real controls
-    details: Charging, charge limit, climate and the auxiliary heater, exactly what the official API offers for your car. Nothing it cannot do.
+    details: Charging, charge limit, climate and the auxiliary heater, exactly what the official API offers for your car.
   - title: Home Assistant and webhooks
     details: MQTT discovery creates a device per car, and signed webhooks tell your own scripts when a trip or charge starts or ends.
     link: /integrations/home-assistant
 ---
 
 <div class="vp-doc home-extra">
+
+## See it
+
+![The Overview page: an Enyaq at 79 %, plugged in, doors and windows closed](../docs/screenshots/overview.jpg)
+
+<div class="shots">
+
+[![A trip's page](../docs/screenshots/trip.jpg)](/dashboard/trips#a-trip-s-page)
+**Trips**, derived from the car's readings, with energy, consumption and what the energy cost.
+
+[![A DC charge with its charging curve](../docs/screenshots/charge.jpg)](/dashboard/charges#a-charge-s-page)
+**Charges**, with energy, power and the charging curve.
+
+[![Statistics: distance, energy, cost per 100 km](../docs/screenshots/statistics.jpg)](/dashboard/statistics)
+**Statistics** by month: distance, consumption, cost, home against public charging.
+
+[![The map with parked places and charge locations](../docs/screenshots/map.jpg)](/dashboard/map)
+**Map** and **places**: where the car stood and charged, and what that cost.
+
+</div>
+
+Screenshots from the built-in [demo](/getting-started/demo): a fictional Enyaq with about two months of history.
 
 ## Where to start
 
@@ -39,6 +61,11 @@ derived](/how-it-works/trips-and-charges) and [how costs are calculated](/how-it
 each part of the dashboard](/dashboard/overview), the integrations, [running it safely](/running/security), and help
 when something is off: a [FAQ](/help/faq), the [pitfalls](/help/pitfalls) people run into and
 [troubleshooting](/help/troubleshooting).
+
+## Thanks
+
+Mate is free and open. [Buy me a coffee](https://buymeacoffee.com/steffenr) if it saves you time, and see who has
+[contributed](/about/thanks).
 
 ## Quick start
 

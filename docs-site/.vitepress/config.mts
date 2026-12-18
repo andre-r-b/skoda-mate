@@ -96,6 +96,10 @@ export default withMermaid(
             { text: 'Glossary', link: '/help/glossary' },
           ],
         },
+        {
+          text: 'About',
+          items: [{ text: 'Thanks', link: '/about/thanks' }],
+        },
       ],
       socialLinks: [
         { icon: 'github', link: 'https://github.com/steffenr/skoda-mate' },
