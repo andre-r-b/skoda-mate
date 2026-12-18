@@ -3,6 +3,8 @@
 **Statistics → Charging** and **Statistics → Driving**, plus the **Projected range** card on the Battery page. Everything is
 worked out from rows Mate already stored. Opening these views costs no request against Škoda's quota.
 
+![Statistics page of the demo Enyaq](../../docs/screenshots/statistics.jpg)
+
 ## Periods and time
 
 The 6 and 12 month choices start on the first day of a month, so they line up with the monthly table on the Overview tab.

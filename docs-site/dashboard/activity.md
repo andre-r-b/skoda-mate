@@ -2,6 +2,8 @@
 
 Three views answer "what did the car do, what did it cost me while parked, and can I trust the numbers":
 
+![Activity page of the demo Enyaq](../../docs/screenshots/activity.jpg)
+
 | View | Where | Source |
 |---|---|---|
 | Activity timeline | **Activity** page, tab **Timeline** (the **List** tab is the event log) | `skoda_mate/activity.py`, `GET /api/vehicles/{vid}/timeline` |

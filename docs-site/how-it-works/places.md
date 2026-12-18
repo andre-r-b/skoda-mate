@@ -7,6 +7,8 @@ much energy it takes and what that costs.
 Places are stored in Mate's local SQLite database. Naming a place, editing its radius or changing its price never asks
 Škoda for anything; the request budget stays the same.
 
+![Places page of the demo Enyaq](../../docs/screenshots/places.jpg)
+
 ## What a place holds
 
 | Field | Meaning |
