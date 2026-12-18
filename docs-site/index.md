@@ -35,9 +35,10 @@ features:
 This site will explain every part of Škoda Mate in depth. **How Mate works** is here: [the official
 API](/how-it-works/official-api), [the request budget](/how-it-works/request-budget), [how trips and charges are
 derived](/how-it-works/trips-and-charges) and [how costs are calculated](/how-it-works/costs), along with the guides for
-Home Assistant, webhooks, evcc and Unraid, and [a page for each part of the dashboard](/dashboard/overview). A FAQ
-with the pitfalls people run into comes next; until then, the [README](https://github.com/steffenr/skoda-mate#readme)
-covers install, setup and configuration.
+Home Assistant, webhooks, evcc and Unraid, [a page for each part of the dashboard](/dashboard/overview), and help when
+something is off: a [FAQ](/help/faq), the [pitfalls](/help/pitfalls) people run into and
+[troubleshooting](/help/troubleshooting). Install, setup and configuration are still in the
+[README](https://github.com/steffenr/skoda-mate#readme).
 
 ## Quick start
 

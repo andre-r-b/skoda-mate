@@ -23,6 +23,7 @@ export default withMermaid(
         { text: 'How it works', link: '/how-it-works/official-api' },
         { text: 'Dashboard', link: '/dashboard/overview' },
         { text: 'Integrations', link: '/integrations/home-assistant' },
+        { text: 'Help', link: '/help/faq' },
         { text: 'Project page', link: SITE },
       ],
       sidebar: [
@@ -72,6 +73,15 @@ export default withMermaid(
             { text: 'Home Assistant', link: '/integrations/home-assistant' },
             { text: 'Webhooks', link: '/integrations/webhooks' },
             { text: 'evcc', link: '/integrations/evcc' },
+          ],
+        },
+        {
+          text: 'Help',
+          items: [
+            { text: 'FAQ', link: '/help/faq' },
+            { text: 'Pitfalls', link: '/help/pitfalls' },
+            { text: 'Troubleshooting', link: '/help/troubleshooting' },
+            { text: 'Glossary', link: '/help/glossary' },
           ],
         },
       ],
