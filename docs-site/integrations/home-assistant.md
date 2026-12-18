@@ -8,12 +8,12 @@ Everything is set up in the dashboard: **Settings → MQTT → Home Assistant**.
 ## What you need
 
 - Home Assistant running in your network (any installation type).
-- An **MQTT broker**. If you use Home Assistant OS or Supervised, the *Mosquitto broker* add-on is the easy way (step 1).
+- An **MQTT broker**. If you use Home Assistant OS or Supervised, the *Mosquitto broker* add-on is the simplest option (step 1).
 - Škoda Mate connected to your Škoda account (the API key is already entered), and a network path from Mate to the broker.
 
 ## Step by step
 
-### 1. Make sure an MQTT broker runs
+### 1. Run an MQTT broker
 
 **Home Assistant OS / Supervised**
 

@@ -1,11 +1,11 @@
 # Škoda Mate on Unraid
 
 Unraid runs the same container as Docker; only the paths and the way the container is started differ. These files are an
-**extra option for Unraid only** — `docker-compose.yml` in the repository root stays the normal way to run Mate on a
+**extra option for Unraid only**: `docker-compose.yml` in the repository root stays the normal way to run Mate on a
 Docker host, and neither replaces the other. Two files in `unraid/` do the Unraid part:
 
-- `unraid/docker-compose.yml` — for Unraid's **Docker Compose Manager** plugin (or `docker compose` over SSH).
-- `unraid/skoda-mate.xml` — an **Unraid template**: the app's entry for Community Applications, installed straight
+- `unraid/docker-compose.yml`: for Unraid's **Docker Compose Manager** plugin (or `docker compose` over SSH).
+- `unraid/skoda-mate.xml`: an **Unraid template**: the app's entry for Community Applications, installed straight
 from the Apps tab ([skoda-mate](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj)).
 
 The repository root carries `ca_profile.xml` (the repository profile CA shows next to the app) and the AGPL-3.0
@@ -41,7 +41,7 @@ To fetch a new release by hand (Compose Manager, or over SSH): `docker pull stef
    indicator turns green (the image ships a health check against `/health`). The *WebUI* entry in the container's context
    menu opens the dashboard.
 
-Testing a template change before the next submission update? Load it as a private template first — CA shows private
+Testing a template change before the next submission update? Load it as a private template first: CA shows private
 entries like listed apps, under category **Private**
 ([Unraid FAQ: private repositories](https://forums.unraid.net/topic/57181-docker-faq/)):
 ```bash
@@ -59,7 +59,7 @@ curl -fL https://raw.githubusercontent.com/steffenr/skoda-mate/main/unraid/skoda
 3. Open `http://<unraid-ip>:8080/`.
 
 Either way Unraid's **update check works**: *Docker → check for updates* compares the running container with
-`steffenr/skoda-mate:latest` in the registry, and a new release shows up as an update — *Apply* (or *Compose up* after
+`steffenr/skoda-mate:latest` in the registry, and a new release shows up as an update; *Apply* (or *Compose up* after
 `docker compose pull`) replaces the container. The appdata folder is untouched, and the database schema is migrated on
 start.
 
@@ -68,7 +68,7 @@ start.
 Open the WebUI. Until the setup form is finished, nothing else answers:
 
 1. Dashboard login (e-mail and password, stored as a hash in the database).
-2. Škoda API key from the MyŠkoda app plus your VIN(s) — Mate tests it right away and stores it encrypted.
+2. Škoda API key from the MyŠkoda app plus your VIN(s); Mate tests it right away and stores it encrypted.
 
 The one-time **setup code** is only asked for when the first login is created from a public address (for example through
 a reverse proxy that forwards one). Read it in the container log (*Logs* in the Docker tab) or from `setup-code.txt` in
@@ -85,10 +85,10 @@ Mate speaks plain HTTP on port 8080; the proxy terminates TLS. Two things matter
   --proxy-headers --forwarded-allow-ips=172.16.0.0/12
   ```
   Use the network your proxy is in (the default Docker bridges are `172.16.0.0/12`; a `br0`/custom-network proxy needs
-  your LAN range instead) and never `0.0.0.0/0` or `*` — anyone could then claim any address. With the right range the
+  your LAN range instead) and never `0.0.0.0/0` or `*`, because anyone could then claim any address. With the right range the
   brute-force limit and the setup-code check see real visitors.
 - **Cookie and HTTPS.** The session cookie gets the `Secure` flag automatically when the proxy sends
-  `X-Forwarded-Proto: https` (Nginx Proxy Manager and SWAG do). Do not set `COOKIE_SECURE` there — set it to `true` only
+  `X-Forwarded-Proto: https` (Nginx Proxy Manager and SWAG do). Do not set `COOKIE_SECURE` there; set it to `true` only
   if a proxy sends no such header, otherwise the browser drops the cookie and login seems to "not stick".
 
 Proxy target: scheme `http`, host = the Unraid IP (or the container name, if the proxy is in Mate's Docker network), port
@@ -99,7 +99,7 @@ Proxy target: scheme `http`, host = the Unraid IP (or the container name, if the
 - Everything lives in the data path (`/data` in the container), by default `/mnt/user/appdata/skoda-mate`: SQLite
   database, `secret.key` (encrypts the Škoda API key and S-PIN) and, before the setup is done, `setup-code.txt`.
 - **Keep it private.** Do not export this folder over SMB/NFS to other household users or devices, and keep it out of
-  widely readable backups — whoever reads it can decrypt the Škoda API key. Mate creates the folder mode 0700 for uid
+  widely readable backups: whoever reads it can decrypt the Škoda API key. Mate creates the folder mode 0700 for uid
   10001, so a normal Unraid user cannot open it through a share; root and the file manager still can.
 - **Keep it on the cache.** The `appdata` share is `Prefer` by default; `Cache-only` avoids a mover shuffle and SQLite
   writes on a spinning-down array. With no array started, `/mnt/user/...` paths do not exist, so the container waits.
@@ -117,7 +117,7 @@ Proxy target: scheme `http`, host = the Unraid IP (or the container name, if the
 
 Set the broker up in the dashboard under *Settings → MQTT* (encrypted, with a test button); the `MQTT_*` variables are
 only a fallback for older installs, and the Unraid files here leave them off. As broker address use your Home Assistant
-host's LAN IP, not `localhost` — inside Mate's container that is Mate itself. See the [Home Assistant guide](/integrations/home-assistant).
+host's LAN IP, not `localhost`, because inside Mate's container that is Mate itself. See the [Home Assistant guide](/integrations/home-assistant).
 
 ## 7. Trial run without a car
 
@@ -130,7 +130,7 @@ again afterwards.
 The listing is live: [skoda-mate on ca.unraid.net](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj). CA still reads
 the repository itself, not an upload: it must stay public and active, carry an OSI-approved `LICENSE` at the
 root, a `ca_profile.xml` with a non-empty `<Profile>`, and at least one template XML with `<Repository>` (Docker) or
-`<PluginURL>` (plugin). All three are in place; the template is `unraid/skoda-mate.xml` — changes to it go through the
+`<PluginURL>` (plugin). All three are in place; the template is `unraid/skoda-mate.xml`; changes to it go through the
 submission flow again, so this section is also the maintenance recipe.
 
 - **Validate and scan** in the submission flow at [ca.unraid.net/submit/new](https://ca.unraid.net/submit/new) after
