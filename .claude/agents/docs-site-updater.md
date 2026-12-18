@@ -21,8 +21,12 @@ You keep Škoda Mate's documentation and landing page true to the code. You chan
    already updated them, so do not duplicate.
 4. Edit the files. Keep the existing voice: short, concrete, no marketing words. State only what the code does; read the
    code or the docs it came from rather than guessing. A guess shown as a fact is worse than a gap.
-   The user guides are Markdown pages in `docs-site/` (English only); after editing them run `npm run build` in
-   `docs-site` (it fails on dead links), and add a new page to the sidebar in `docs-site/.vitepress/config.mts`.
+   The user guides are Markdown pages in `docs-site/` (English only): `getting-started/` (install, setup, demo),
+   `how-it-works/` (the rules behind the data), `dashboard/` (one page per dashboard page), `integrations/`,
+   `running/` (configuration, security, reverse proxy, backup) and `help/` (FAQ, pitfalls, troubleshooting, glossary).
+   Explain a change there; the README only lists features in its table and links to the site. After editing run
+   `npm run build` in `docs-site` (it fails on dead links), and add a new page to the sidebar in
+   `docs-site/.vitepress/config.mts`.
 5. Landing page: one or two sentences per card, detail stays in the docs site. Change `site/index.html` (English fallback) and
    `site/i18n/en.json` with identical words, then every other `site/i18n/*.json` (ca cs da de es fi fr hu it nb nl sv tr
    uk) with a translation. Use `scripts/i18n_terms.md` for terms. Edit JSON with a script file that loads, edits and

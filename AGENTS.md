@@ -67,10 +67,13 @@ answer, but look.
 
 | What changed | Update |
 |---|---|
-| Feature, price or cost rule, page, setting | `README.md` feature table and the section that explains it; the matching page in `docs-site/` (`dashboard/<page>.md`, one per dashboard page; `how-it-works/*.md` for the rules behind it, such as `costs.md` or `trips-and-charges.md`; `integrations/evcc.md`) and `docs/DASHBOARD.md` for the code side; `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out |
+| Feature, price or cost rule, page, setting | `README.md` feature table (detail stays in the docs site); the matching page in `docs-site/` (`dashboard/<page>.md`, one per dashboard page; `how-it-works/*.md` for the rules behind it, such as `costs.md` or `trips-and-charges.md`; `integrations/evcc.md`) and `docs/DASHBOARD.md` for the code side; `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out |
 | MQTT / Home Assistant entity or topic | `docs-site/integrations/home-assistant.md` |
 | Webhook event or payload | `docs-site/integrations/webhooks.md` |
-| Env var, port, data path, image name | `README.md`, `docs-site/install/unraid.md`, `unraid/`, `docker-compose.yml`, `ca_profile.xml` (see Docs in sync) |
+| Env var, port, data path, image name | `docs-site/running/configuration.md`, `docs-site/getting-started/install.md`, `docs-site/install/unraid.md`, `unraid/`, `docker-compose.yml`, `ca_profile.xml`; `README.md` for the image name and the quick start (see Docs in sync) |
+| Setup, login, security, backup or update | `docs-site/getting-started/first-run-setup.md`, `docs-site/running/security.md`, `docs-site/running/reverse-proxy.md`, `docs-site/running/backup-and-update.md` |
+| JSON endpoint or command | `docs-site/integrations/json-api.md` |
+| A new symptom, error message or common mistake | `docs-site/help/troubleshooting.md`, `docs-site/help/pitfalls.md` or `docs-site/help/faq.md` |
 | A docs page added, moved or removed | `docs-site/.vitepress/config.mts` (nav and sidebar); a moved page keeps its old address as a redirect in `docs-site/public/` |
 | Developer workflow: a command, gate, hook, script, agent or CI job | `README.md` "Development", `AGENTS.md` "Commands" and "Commits" (including the check counts such as "53 source files"), `docs/DASHBOARD.md` for frontend helpers and shell contract |
 | Anything a visitor of the landing page would want to know | `site/index.html` plus **all 15** `site/i18n/*.json` files |
@@ -92,8 +95,8 @@ Site rules:
 
 Tools: the `docs-site-updater` subagent (`.claude/agents/`) does the walk above for everything since the last tag; run it
 before a release or when a feature branch is finished. `scripts/check_docs_coverage.sh [tag]` is the gate: it fails when
-feat/fix commits left README, `docs/` and `docs-site/` untouched, or when only some `site/i18n` files changed. It reads commits, so
-commit the docs first.
+feat/fix commits left README, `docs/` and `docs-site/` untouched, or when only some `site/i18n` files changed, and warns
+when feat commits left `docs-site/` or `site/` untouched. It reads commits, so commit the docs first.
 
 Changelog: `CHANGELOG.md` is generated, never edited by hand. `scripts/changelog.sh > CHANGELOG.md` lists every release
 tag (newest first, with "Unreleased" on top) as Added (`feat`), Changed (`refactor`, `perf`) and Fixed (`fix`); docs,
@@ -130,13 +133,15 @@ site change. The release workflow still publishes GitHub's generated notes for t
   (they render before the session and the language setting exist).
 - **Routes.** One table, `PAGES` in `static/app.js`: a page is one entry plus `static/pages/<name>.js`. Sidebar, router,
   nav highlight and preloading all derive from it, so never add a second list.
-- **Docs in sync.** README for env vars, setup and security; `docs-site/integrations/home-assistant.md` for entities and
+- **Docs in sync.** `docs-site/running/configuration.md` for env vars, `docs-site/getting-started/first-run-setup.md` and
+  `docs-site/running/security.md` for setup and security; the README keeps only the feature table, a quick start and
+  links to the docs site; `docs-site/integrations/home-assistant.md` for entities and
   topics; `docs-site/integrations/evcc.md` for what Mate takes from evcc (endpoints, matching, pricing);
   `docs-site/getting-started/feature-parity.md` when a feature lands or is ruled out; `docs-site/install/unraid.md` plus
   `unraid/` when the port, the data path or an environment variable changes (template and compose file mirror the
-  image). The published image name (`steffenr/skoda-mate`) and its tags live in README, `docker-compose.yml`, `unraid/`
-  and `docs-site/install/unraid.md`; change them
-  everywhere at once. `ca_profile.xml` in the repository root is required by the Community Applications submission (it
+  image). The published image name (`steffenr/skoda-mate`) and its tags live in README, `docker-compose.yml`, `unraid/`,
+  `docs-site/install/unraid.md`, `docs-site/getting-started/install.md` and `docs-site/getting-started/demo.md`; change
+  them everywhere at once. `ca_profile.xml` in the repository root is required by the Community Applications submission (it
   needs a non-empty `<Profile>`); keep its profile text, icon and links in sync with `unraid/skoda-mate.xml` and the
   README, and re-run the validate/scan step at <https://ca.unraid.net/submit/new> after template changes.
 - **Real data.** `data/` holds the live database and `secret.key`. Run demos and experiments on a scratch database.
