@@ -40,7 +40,7 @@ auxiliary heater gets that control and no charging controls.
 
 While the drivetrain is still unknown, every page is shown and a note says the status is only partly reported.
 
-Full support for hybrids, CNG and LPG is still in progress.
+Full support for hybrids, CNG and LPG is still open: see [issue #67](https://github.com/steffenr/skoda-mate/issues/67).
 
 ## What each drivetrain needs in Settings
 
